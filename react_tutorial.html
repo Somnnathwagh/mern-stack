@@ -1098,6 +1098,42 @@ SR.NO.      useState                                  useReducer
 5           State update logic is inside component    State update logic is in reducer function
 
 ## 52 useMemo vs useCallback
+## 52.1 usememo - useMemo is a React Hook used to optimize performance by remembering the result of an expensive calculation.
+- example - Calculating total price, Filtering large lists of products, Sorting large amounts of data, Performing expensive calculations.
+## 52.2 useCallback - useCallback is a React Hook used to remember a function between renders.
+## example - Passing functions to child components, Optimizing components using React.memo, Preventing unnecessary function reference changes, Passing callback functions to other Hooks.
+
+SR.NO.      useMemo                                  useCallback
+1           Remembers a calculated value             Remembers a function reference
+2           Used for expensive calculations          Used for function references
+3           Returns a memoized value                 Returns a memoized function
+4           Executes a calculation when              Returns a new function when
+            dependencies change                      dependencies change
+5           Example: Filtering products              Example: Click handler
+
+
+## 53 useEffect vs useLayoutEffect
+## 53.1 - useeffect :- useEffect is a React Hook used to perform side effects in a functional component.
+## example:- Fetching API data, Updating document title, Setting timers, Adding event listeners, Working with subscriptions.
+
+## 53.2 - useLayoutEffect:- useLayoutEffect is a React Hook used to perform side effects before the browser displays the updated screen.
+## example :- Measuring element height and width, Getting element positions, Adjusting element dimensions, Positioning tooltips, Preventing visual flickering during layout changes.
+
+
+SR.NO.      useEffect                                  useLayoutEffect
+1           Runs after React commits                    Runs after DOM updates but before  
+            DOM updates                                 browser repaint
+2           Does not block browser painting             Blocks browser painting while            
+            in normal cases                             it execute
+3           Used for API calls                          Used for DOM measurements
+4           Suitable for timers and                     Suitable for layout calculations
+            subscriptions
+5           Usually preferred for                       Used for layout-related side effects
+            side effects
+6           Better default choice                       Use only when necessary
+
+
+
 
 
 
