@@ -1,0 +1,1109 @@
+<!-------------------------------------------TOPIC------------------------------------------------->
+## 1 . React.js Fundamentals                     LINE NO.
+What is React.js?    
+Features of React
+Advantages of React
+React vs Angular
+React vs JavaScript
+SPA (Single Page Application)
+MPA (Multi Page Application)
+Virtual DOM
+Real DOM
+Virtual DOM vs Real DOM
+React Architecture
+React Installation
+Node.js and NPM
+Vite Setup
+Create React App (Legacy)
+Project Structure
+JSX
+JSX Rules
+Expressions in JSX
+Rendering Elements
+React Fragments
+Components
+Functional Components
+Component Naming Rules
+Component Reusability
+
+
+## 2. Components & Props
+What are Components?
+Functional Components
+Props
+Passing Props
+Props Destructuring
+Default Props
+Read-only Props
+Props vs State
+Parent to Child Communication
+Child to Parent Communication
+Component Composition
+Reusable Components
+Conditional Rendering
+List Rendering
+Keys in React
+Why Keys are Important?
+
+
+<!-------------------------------------------TOPIC------------------------------------------------->
+
+<!--/////////////////////////////////////////////1 . React.js Fundamentals //////////////////////////-->
+1 - what is react js 
+## react.js is a javascript library used to build fast, interactive, user friendly web applications.
+## its developed and maintained by meta (facebook)
+## React helps developers create reusable UI components. It is mainly used to build Single Page Applications (SPA).
+## React.js is used to create the frontend (user interface) of a website.
+
+2 - Features of React
+## 1 - Component-Based: We can divide the UI into small reusable parts called components.
+## 2 - Virtual DOM: React uses Virtual DOM to update the UI efficiently.
+## 3 - Reusable Components: We can use the same component multiple times.
+## 4 - One-Way Data Binding: Data generally flows from parent components to child components.
+## 5 - JSX: JSX allows us to write HTML-like code inside JavaScript.
+## 6 - Fast Performance: React efficiently updates the user interface when data changes.
+
+3 - Advantages of React
+## Easy to learn and use.
+## Reusable components.
+## Faster UI updates.
+## Large community support.
+## Easy to maintain code.
+## Useful for building modern web applications.
+
+4 - React vs Angular
+REACT -  React is a JavaScript library developed by Meta (Facebook). It is used to build fast and interactive user interfaces.
+
+ANGULAR - Angular is a JavaScript-based frontend framework developed and maintained by Google. It is used to build dynamic and large-scale web applications.
+
+Difference Between React and Angular
+SR.NO.   React.js                                       Angular
+1        React is a JavaScript library.                 Angular is a frontend framework.
+2        Developed by Meta.                             Developed by Google.
+3        Mainly uses JavaScript and JSX.                Mainly uses TypeScript.
+4        Easy to learn initially.                       Comparatively difficult to learn.
+5        Uses Virtual DOM.                              Uses its own change detection mechanism.
+6        Uses one-way data flow by default.             Supports one-way and two-way data binding.
+7        Routing requires an additional library.        Provides built-in routing.
+8        More flexible.                                 Provides a structured development approach.
+9        Suitable for small to large applications.      Suitable for medium to large applications.
+ 
+5 - React vs JavaScript
+## Javascript - JavaScript is a programming language used to make websites interactive and dynamic.
+
+** js used to - 
+1 - Button click events.
+2 - Form validation.
+3 - Show and hide content.
+4 - Calculate numbers.
+5 - Update webpage content.
+
+Difference Between JavaScript and React.js
+SR.NO.   JavaScript.js                                       React.js
+1        JavaScript is a programming language.               React is a JavaScript library.
+2        Developed by Brendan Eich.                          Developed by Meta (Facebook).
+3        Used for frontend and backend development.          Mainly used for frontend development.
+4        Can directly manipulate the DOM.                    Uses Virtual DOM for efficient UI  updates.
+5        Does not require JSX.                               Supports JSX.
+6        Code can become difficult to                        Components help organize large UI projects.
+         manage in large UI projects.                         
+7        Does not provide a component architecture           Uses component-based architecture.
+         by itself.
+8        Can be used without React.                          Requires JavaScript knowledge.
+
+6 - SPA (Single Page Application)
+## A Single Page Application is a web application that loads a single HTML page and dynamically updates its content without reloading the entire webpage.
+
+## example 
+<!--
+import React, { useState } from 'react';
+function App() {
+  const [page, setPage] = useState("Home");
+  return (
+    <div>
+      <button onClick={() => setPage("Home")}>
+        Home
+      </button>
+      <button onClick={() => setPage("About")}>
+        About
+      </button>
+      <button onClick={() => setPage("Contact")}>
+        Contact
+      </button>
+      <h1>{page} Page</h1>
+    </div>
+  );
+}
+
+export default App;
+-->
+7 - MPA (Multi Page Application)
+## MPA is a type of web application where each page has a seprate HTML document.
+## mpa is a type of web application where each page has a seprate html document
+## when a user clicks on an link to navigate to another page the browser sends a new request to the server and server returns a new html page 
+## example
+<!-- 
+function Home() {
+  return (
+    <div>
+      <h1>Welcome to Home Page</h1>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  );
+}
+export default Home;
+-->
+
+8 - Virtual DOM
+## virtual dom stands for virtual document object models 
+## virtual dom is lightweight copy of real dom. react uses virtual dom to update the user interface efficiently
+## when data or state changes, react first updates the virtual dom, compares it with the previous virtual dom find the changes and update only the Required part of the real dom.
+
+9 - Real DOM
+## Real dom stand for real document object model. its a programming interface that programming interface that represent the html strcture of a web page.
+## the browser creates the dom when it loads an html pages. javascript can access and change the dom element.
+*** how does real dom work ***
+1 - browswe loads the html files.
+2 - browser create dom tree.
+3 - javascript access dom Elements
+4 - JavaScript can update HTML elements and their content.
+5 - Browser displays the updated page.
+
+
+10 - Node.js and NPM
+## node js - node js a javascript Environment that allows us to run javascript code outside a browser.
+## Node.js helps us execute JavaScript on our computer or server without using a browser.
+
+## NPM - node package manager 
+## its a manage that help to install manage and update javascript package and libraries in our projects.
+
+11 - Vite Setup
+## Vite is a modern frontend build tool used to create and run React applications quickly.
+## Vite helps us create a React project and provides a fast development server.
+
+*** why do we use vite 
+1 - it create react projects easily
+2 - it start development server quickly
+3 - it provides fast updates while coding
+4 - it helps build the applications for production
+5 - it support mordern javascript and JSX
+
+12 - Create React App (Legacy)
+## Create React App (CRA) is a tool used to create a new React application with a pre-configured development environment.
+## In simple words, Create React App helps us set up a React project without manually configuring tools like Webpack, Babel, and other dependencies.
+
+13 - Project Structure
+
+my-react-app/
+│
+├── node_modules/
+│
+├── public/
+│   └── vite.svg
+│
+├── src/
+│   ├── assets/
+│   ├── components/==> sidebar.jsx, header.jsx, footer.jsx
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+│
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+
+** node_modules - the node_modules folder contains all the installed packages and dependencies requried by our project
+example - react, react dom, vite, other installed libraries
+** public - the public folder stores static files that can be accessed directly by the bowser.
+example - images, icons, favicon, other static files
+** src - the folder contains the main source code of our react application
+example - components, css file, js file, img and assets
+** App.js - App.js is the main react component where we write our application ui
+
+EXAMPLE 
+<!--
+function App() {
+  return (
+    <div>
+      <h1>Hello React!</h1>
+      <p>Welcome to React JS.</p>
+    </div>
+  );
+}
+export default App;
+-->
+** main.jsx - main is the entry point of a vite react application. it connects the react application with the html root element
+
+EXAMPLE 
+<!--
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+
+ReactDOM.createRoot(
+  document.getElementById('root')
+).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+-->
+** App.css - it contain css style releted to the App component
+<!--
+h1 {
+  color: blue;
+  text-align: center;
+}
+
+p {
+  color: gray;
+}
+-->
+
+** index.css - it contain global css style that can be applied throughout the applications.
+<!--
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial;
+  background-color: lightgray;
+}
+-->
+** index.html - its a main html files of a vite project
+EXAMPLE
+<!--
+<!doctype html>
+<html>
+  <head>
+    <title>My React App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script
+      type="module"
+      src="/src/main.jsx">
+    </script>
+  </body>
+</html>
+-->
+** package.json - its a store project information, dependencies, and script 
+EXAMPLE
+<!--
+{
+  "name": "my-react-app",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
+-->
+
+** vite.config.js - it contains configrations settings for the vite development and build process
+EXAMPLE
+<!--
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+});
+-->
+
+14 - JSX
+## jsx stand for javascript xml its a syntax extension for javascript that allows us to write html-like code inside javascript
+
+15 - JSX Rules
+## Rule 1: Return Only One Parent Element
+<!--
+incorrect                                               
+function App() {
+  return (
+    <h1>Hello React</h1>
+    <p>Welcome to React</p>
+  );
+}
+
+correct 
+function App() {
+  return (
+    <div>
+      <h1>Hello React</h1>
+      <p>Welcome to React</p>
+    </div>
+  );
+}
+export default App;
+
+-->
+## Rule 2: Always Close HTML Tags
+
+## Rule 3: Use className Instead of class
+incorrect - <h1 class="heading">Hello React</h1>
+correct - <h1 className="heading">Hello React</h1>
+
+## Rule 4: Use Curly Braces for JavaScript Expressions
+EXAMPLE
+<!--
+function App() {
+  const name = "Rahul";
+  const age = 22;
+  return (
+    <div>
+      <h1>Hello {name}</h1>
+      <p>My age is {age}</p>
+      <p>Total: {10 + 20}</p>
+    </div>
+  );
+}
+export default App;
+-->
+
+## Rule 5: Use camelCase for Event Names
+EXAMPLE
+<!--
+function App() {
+  function handleClick() {
+    alert("Button Clicked!");
+  }
+  return (
+    <button onClick={handleClick}>
+      Click Me
+    </button>
+  );
+}
+export default App;
+-->
+
+## Rule 6: Use Inline CSS as a JavaScript Object
+EXAMPLE
+<!--
+function App() {
+  return (
+    <h1 style={{ color: "blue", fontSize: "30px" }}>
+      Hello React!
+    </h1>
+  );
+}
+
+export default App;
+-->
+## Rule 7: Use htmlFor Instead of for
+EXAMPLE 
+<label htmlFor="email">Email</label>
+<input id="email" type="email" />
+
+## Rule 8: Use React Fragment to Avoid Extra HTML Elements
+EXAMPLE
+<!--
+function App() {
+  return (
+    <>
+      <h1>Hello React</h1>
+      <p>Welcome to JSX</p>
+    </>
+  );
+}
+export default App;
+-->
+## Rule 9: JavaScript Statements Cannot Be Used Directly Inside JSX
+
+## Rule 10: Component Names Must Start With a Capital Letter
+<!--
+function Header() {
+  return <h1>My Header</h1>;
+}
+export default Header;
+-->
+
+16 - Expressions in JSX 
+## it allow us to write js value, Variables, calculations, and Functions calls inside jsx using curly braces { }. 
+EXAMPLE
+<!-- 
+function App() {
+  const name = "Rahul";
+  return (
+    <div>
+      <h1>Hello {name}</h1>
+    </div>
+  );
+}
+export default App;
+-->
+** use -  
+1 - To display dynamic data.
+2 - To display JavaScript variables.
+3 - To perform mathematical calculations.
+4 - To call JavaScript functions.
+5 - To display object properties.
+6 - To implement conditional rendering.
+7 - To display dynamic lists.
+
+** types - 
+1 - Variable Expression - <h1>Name: {name}</h1>
+2 - mathmatical Expression - <h2>Addition: {10 + 20}</h2>
+3 - String Expression - <h1> My Name Is {firstName + " " + lastName} </h1>
+4 - Function Expression - function getName() 
+                          {
+                            return "React Developer";
+                          }
+                          <h1>{getName()}</h1>
+5 - Object Expression - 
+const student = 
+{
+    name: "Rahul",
+    age: 22,
+    course: "React JS"
+  };
+<p>Name: {student.name}</p>
+6 - Conditional Expression (Ternary Operator)
+7 - Logical AND (&&) Expression
+8 - Array Expression - {fruits.map((fruit, index) => 
+                        (
+                          <p key={index}>{fruit}</p>
+                        ))}
+17 - Rendering Elements
+## it means display html elements or react elements on the screen 
+
+**use
+Displaying a heading.
+Displaying a paragraph.
+Displaying a button.
+Displaying images.
+
+EXAMPLE
+<!--
+import React from "react";
+import ReactDOM from "react-dom/client";
+const element = <h1>Hello World!</h1>;
+const root = ReactDOM.createRoot(
+  document.getElementById("root")
+);
+root.render(element);
+-->
+
+18 - React Fragments
+## figments are used to group multiple elements without creating an extra html element in dom
+
+19 - Components
+## components are independant and reusable pieces of UI 
+EXAMPLE - header, navbar, sidebar, footer...etc 
+
+** why use Components
+1 - Reusability: We can use the same component multiple times.
+2 - Easy to manage: We can manage each part separately.
+3 - Code readability: Our code becomes clean and easy to understand.
+4 - Easy maintenance: We can update one component without changing the entire application.
+
+** types - 
+1 - functional Components
+## a functional components is a javascript function that return JSX.
+EXAMPLE 
+<!--
+function Welcome() {
+  return <h1>Welcome to React JS</h1>;
+}
+export default Welcome;
+-->
+2 - Class Components
+## a class component is a component created using a javascript class.
+## It extends React.Component and uses a render() method to return JSX.
+EXAMPLE
+<!--
+import React, { Component } from "react";
+class Welcome extends Component {
+  render() {
+    return <h1>Welcome to React JS</h1>;
+  }
+}
+export default Welcome;
+-->
+
+EXAMPLE OF COMPONENT 
+<!--
+import Header from "./Header";
+function App() {
+  return (
+    <div>
+      <Header />
+      <h2>Welcome to my website</h2>
+    </div>
+  );
+}
+export default App;
+-->
+
+20 - Component Naming Rules 
+1 - Component Name Must Start With a Capital Letter
+2 - Use PascalCase for Component Names (PascalCase means every word starts with a capital letter.)
+3 - Use Meaningful Component Names
+4 - Use Component Names in JSX With Capital Letters
+5 - Avoid naming custom components with existing HTML tag
+
+21 - Component Reusability
+## component reusability means creating a component once and using it multiple time in diffrent places of an application.
+
+** why do Use
+1 - save time 
+2 - less code
+3 - easy maintenance
+4 - Code Readability
+5 - Consistency
+
+
+<!-----/////////////## 3. Components & Props//////////////////////////////////////////////-->
+22 - Props
+## Props are used to pass data from one component to another component
+## props are read - only. 
+## we cannot change props 
+
+** example - Parent Component sends a name.
+             Child Component receives that name.
+             Child Component displays that name.
+
+<!-- 
+
+function Student(props) {
+  return <h1>My name is {props.name}</h1>;
+}
+function App() {
+  return (
+    <div>
+      <Student name="Rahul" />
+      <Student name="Amit" />
+      <Student name="Priya" />
+    </div>
+  );
+}
+export default App;-->
+
+23 - Passing Props
+## passing props means sending data from a parent component to a child component
+## we use props to share data between components
+
+
+<!--
+function Student(props) {
+  return (
+    <div>
+      <h2>Name: {props.name}</h2>
+      <h2>Age: {props.age}</h2>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Student name="Rahul" age={22} />
+      <Student name="Amit" age={25} />
+    </div>
+  );
+}
+export default App;
+-->
+
+24 - Props Destructuring
+## props distructing is a way to directly get values from props without writing .props again and again
+## it makes our code shorter and easier to read.
+
+
+<!-- 
+function Student({ name, age }) {
+  return (
+    <div>
+      <h2>Name: {name}</h2>
+      <h2>Age: {age}</h2>
+    </div>
+  );
+}
+
+function App() {
+  return <Student name="Rahul" age={22} />;
+}
+
+export default App;
+-->
+
+25 - Default Props
+## default props are used to provide default values to props when the parent component does not pass any value.
+<!-- 
+function Student({ name = "Guest" }) {
+  return <h1>Welcome, {name}</h1>;
+}
+
+function App() {
+  return (
+    <div>
+      <Student name="Rahul" />
+      <Student />
+    </div>
+  );
+}
+
+export default App;
+-->
+
+26 - Read-only Props
+## props are read-only in react. it means we can not change the props value inside the child component
+
+example
+<!--
+function Student({ name }) {
+  return <h1>Student Name: {name}</h1>;
+}
+function App() {
+  return <Student name="Rahul" />;
+}
+export default App;
+-->
+
+27 - Props vs State
+** props - props are used to pass data from a parent component to clild component
+** state - its used to store and manage data inside a component. state can be updated when needed.
+
+## PROPS                                              State
+1  props are used to pass data                        state is used to manage data 
+2  props are read only                                state can be updated 
+3  passed from parent to child                        managed inside a component
+4  Cannot be directly modified by the                 Updated using a setter function.
+   receiving component.
+5  Used to share data.                                Used to manage changing data.
+6  Received from parent.                              Created inside a component.
+
+
+28 - Parent to Child Communication
+## parent to child communication means passing data from a parent components to a child components using props.
+
+## example :-
+--parent component has a student name
+--parent sends that student name to child components
+--child components receives and display the Name
+
+EXAMPLE
+<!--
+function Child(props) {
+  return (
+    <div>
+      <h2>My name is {props.name}</h2>
+      <h2>My age is {props.age}</h2>
+    </div>
+  );
+}
+function Parent() {
+  return (
+    <div>
+      <h1>Parent Component</h1>
+
+      <Child name="Rahul" age={22} />
+    </div>
+  );
+}
+export default Parent;
+-->
+
+29 - Child to Parent Communication
+## child to parent communication means sending data from a child component to a parent component using a function passed through props.
+
+## example :-
+--Parent component creates a function.
+--Parent passes that function to the child.
+--Child calls the function and sends a message.
+--Parent receives and displays the message.
+
+30 - Component Composition
+## component composition means combining small components together to create a bigger component or complete user interface
+
+EXAMPLE
+<!--
+function Header() {
+  return <h1>My Website</h1>;
+}
+function Navbar() {
+  return <h2>Home | About | Contact</h2>;
+}
+function Content() {
+  return <p>Welcome to my website!</p>;
+}
+function Footer() {
+  return <h3>Copyright 2026</h3>;
+}
+function App() {
+  return (
+    <div>
+      <Header />
+      <Navbar />
+      <Content />
+      <Footer />
+    </div>
+  );
+}
+export default App;
+-->
+
+31 - Reusable Components
+## reusable components are components that we can use multiple times in diffrent places without writing the same code again.
+
+32 - Conditional Rendering
+## conditional rendaring means displaying diffrent UI element based on a condition
+example -  user login ( admin login , student login, vendor login, etc, )
+
+33 - List Rendering
+## list rendering means displaying multiple items on the screen using an array.
+
+** EXAMPLE
+<!-- 
+function App() {
+  const students = ["Rahul", "Amit", "Priya", "Sneha"];
+  return (
+    <div>
+      <h1>Student List</h1>
+
+      {students.map((student) => (
+        <h2>{student}</h2>
+      ))}
+    </div>
+  );
+}
+export default App;
+-->
+
+34 - Keys in React
+## keys are special attribute in react that help identify each item uniquely in a List
+** EXAMPLE
+<!-- 
+function App() {
+  const students = [
+    { id: 1, name: "Rahul" },
+    { id: 2, name: "Amit" },
+    { id: 3, name: "Priya" }
+  ];
+  return (
+    <div>
+      {students.map((student) => (
+        <h2 key={student.id}>
+          {student.name}
+        </h2>
+      ))}
+    </div>
+  );
+}
+export default App;
+-->
+
+35 - Why Keys are Important?
+## keys are important in react beacause they help react identify each item in a list and update the ui efficiently.
+## when we display multiple items using the map() method, we provide a unique key to each item.
+## Keys help React understand which items are:(Added, Removed, Updated, Reordered)
+## Without keys, React cannot reliably match list items between renders.
+
+
+36 - what is Hooks
+## hooks are the sepcial function in react that allow us to use react feacture like state and lifecycle in functional components.
+
+EXAMPLE - 
+1 - We use useState to manage data.
+2 - We use useEffect to perform side effects.
+3 - We use useRef to store values or access DOM elements.
+4 - We use useContext to share data between components.
+
+example
+<!--
+import { useState } from "react";
+function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <h1>Count: {count}</h1>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+    </div>
+  );
+}
+export default App;
+-->
+
+37 - Rules of Hooks
+Rule 1: Only Call Hooks at the Top Level
+<!-- 
+function User() {
+  const [isLogin, setIsLogin] = useState(true);
+  const [name, setName] = useState("Rahul");
+
+  if (isLogin) {
+    return <h1>Welcome {name}</h1>;
+  }
+  return <h1>Please Login</h1>;
+}
+-->
+Rule 2: Only Call Hooks from React Functions
+<!--
+function User() {
+  const [name, setName] = useState("Rahul");
+
+  return <h1>{name}</h1>;
+}
+-->
+
+38 - useState
+## usestate is a react hook that allows us to create and manage state in functional components
+## useState is used to store data in a component and update the UI when that data changes.
+## It helps us store data and update that data whenever needed. When the state changes, React re-renders the component and updates the UI.
+
+example - counter app 
+
+39 - useEffect
+## useeffect is a build in react hook used to handle side effects in functional components
+## it allows us to perform task like api calls, updating the document title, setting timer, and Handling event listeners
+## useeffect is used to perform some task after a component rendars or when its data changes
+
+** common uses 
+1 - fetch data from an api
+2 - update the browser page title
+3 - set timers
+4 - Add event listeners.
+5 - Handle subscriptions.
+6 - Clean up resources.
+
+
+40 - useContext
+## useContext helps us access data from one component to another component without using props repatedly
+
+## EXAMPLE
+<!--
+import React from "react";
+import UserContext from "./UserContext";
+import Profile from "./Profile";
+
+function App() {
+
+  const username = "Rahul";
+
+  return (
+    <UserContext.Provider value={username}>
+      <Profile />
+    </UserContext.Provider>
+  );
+}
+
+export default App;
+-->
+
+41 - useRef
+## useref is used to store values or access HTML elements without re-rendering the component when the ref value changes.
+
+## EXAMPLE
+1 - focus on an input field 
+2 - play or pause a video
+3 - store timer id
+4 - store previous values
+5 - access html elements directly
+
+
+42 - useMemo
+## usememo help us to avoid performing the same expensive calculation again and again when the input value have not changed
+
+## uses - 
+1 - avoid Unnecessary calculations
+2 - improve Performance 
+3 - optimize large list filtering
+4 - optimize sorting Operations
+5 - store calculated values between rendars
+
+43 - useCallback
+## useCallback is a built-in React Hook used to memoize a function. It returns the same function between renders as long as its dependencies do not change.
+
+## Suppose we have a parent component and a child component. The parent component contains a function that we pass to the child component using props. Whenever the parent re-renders, a new function is normally created. This can cause the child component to re-render unnecessarily if it is wrapped with React.memo. We can use useCallback to maintain the same function reference between renders.
+
+## uses - 
+1 - Memoizing functions.
+2 - Avoiding unnecessary child component re-renders.
+3 - Optimizing components using React.memo.
+4 - Maintaining stable function references.
+5 - Optimizing functions used in Effect dependencies.
+
+44 - useReducer
+## useReducer is used to manage state when an application has multiple state updates or complex state logic.
+## It is an alternative to useState.
+
+## Suppose we are creating a shopping cart application. We need to perform different operations:
+Add products, Remove products, Increase product quantity, Decrease product quantity, Clear the cart ; When state logic becomes complex, managing everything with multiple useState Hooks can become difficult. We can use useReducer to manage all these operations in one place.
+
+45 - useLayoutEffect
+## useLayoutEffect is a React Hook that runs after React updates the DOM but before the browser paints the screen.
+## It is used when we need to perform some operations related to the DOM before the user sees the updated screen.
+## Suppose we are creating a website where we need to calculate the height, width or position of an element.
+For example:
+1 - Measure element height.
+2 - Measure element width.
+3 - Calculate element position.
+4 - Adjust element layout before displaying it.
+5 - Prevent visual flickering when updating the UI.
+
+
+46 - useId
+## useid is a react hook used to generate unique id that can be used for html elements.
+## It is mainly used to connect form elements like labels, input fields and accessibility attributes.
+## Suppose we are creating a registration form. We have multiple input fields: Username, Email, Password, Confirm Password, Each input field needs a unique ID so that its label can be connected to the correct input.
+
+<!--
+import React, { useId } from "react";
+
+function RegistrationForm() {
+  const id = useId();
+  return (
+    <div>
+      <h2>Registration Form</h2>
+
+      <div>
+        <label htmlFor={`${id}-name`}>
+          Name:
+        </label>
+
+        <input
+          id={`${id}-name`}
+          type="text"
+        />
+      </div>
+
+      <div>
+        <label htmlFor={`${id}-email`}>
+          Email:
+        </label>
+
+        <input
+          id={`${id}-email`}
+          type="email"
+        />
+      </div>
+
+      <div>
+        <label htmlFor={`${id}-password`}>
+          Password:
+        </label>
+
+        <input
+          id={`${id}-password`}
+          type="password"
+        />
+      </div>
+    </div>
+  );
+}
+
+export default RegistrationForm;
+-->
+
+47 - Custom Hooks
+## Custom Hooks are JavaScript functions that allow us to reuse stateful logic between multiple React components.
+
+## In simple words, when we have the same logic in multiple components, instead of writing the same code again and again, we can create a Custom Hook and reuse it wherever needed.
+
+## Custom Hooks are created by using the word use at the beginning of their name. - useFetch(),
+useToggle(), useCounter(), useLocalStorage()
+
+## Suppose we are creating a React application. We have multiple components: Login Component, Profile Component, Dashboard Component
+Suppose all these components need to fetch data from an API.
+If we write API fetching logic separately in every component, we will have to write the same code again and again.
+This makes our code lengthy and difficult to maintain.
+We can create a Custom Hook called useFetch() and reuse the same API fetching logic in multiple components.
+
+48 - Hook Dependency Array
+## A Dependency Array is an array used in React Hooks like useEffect, useMemo and useCallback to control when the Hook should execute again.
+
+## It is written using square brackets [].
+
+## Suppose we are creating a React application. We have a component that performs different operations:
+1 - Fetch data from an API.
+2 - Update the document title.
+3 - Run a function when a variable changes.
+4 - Recalculate some values.
+If we don't control when these operations execute, some operations may run after every render unnecessarily.
+We can use a Dependency Array to control when these operations should execute.
+
+49 - Cleanup Function
+## A Cleanup Function in React is a function returned from useEffect or useLayoutEffect that is used to clean up or remove something before an effect runs again or when a component is removed from the screen.
+## For example: Clear timers, Remove event listeners, Cancel API requests, Clear subscriptions, Stop intervals.
+
+## Suppose we are creating a React application.
+We have a component that starts a timer using setInterval().
+If the component is removed from the screen but the timer continues running, it can cause unnecessary background work.
+Similarly, if we add event listeners and don't remove them, they may continue running unnecessarily.
+To avoid these problems, we use a Cleanup Function.
+
+# Benefits of Cleanup Function:
+1 - Prevent unnecessary background operations.
+2 - Remove event listeners.
+3 - Clear timers and intervals.
+4 - Cancel unnecessary API requests.
+5 - Avoid memory leaks and unwanted side effects.
+
+50 - State Management Using Hooks
+## 50.1- What is State Management?
+- State Management is the process of managing, storing and updating data in a React application.
+- In simple words, State Management helps us store data and update the UI whenever that data changes.
+- For example, suppose we are creating an e-commerce application, We need to manage different types of data:User information, Shopping cart products, Product quantity, Login status, Theme (Dark Mode / Light Mode), Form input values, We can use React Hooks to manage this data.
+
+## 50.2 - Why do we use State Management?
+- Suppose we are creating a shopping application. We have multiple components: Navbar, Product List, Product Details, Shopping Cart, Checkout Page 
+
+- Suppose a user adds a product to the cart. Now we need to update:
+- Cart product quantity in Navbar.
+- Product information in Shopping Cart.
+- Total price in Checkout Page.
+
+- If we manage all this data separately in every component, it becomes difficult to maintain. We can use State Management to manage data properly and share it between components.
+
+## 50.3 - Benefits of State Management:
+1 - Manage application data.
+2 - Update UI dynamically.
+3 - Share data between components.
+4 - Avoid unnecessary code duplication.
+5 - Make applications easier to maintain.
+
+## 50.4 -  Types of State Management Using React Hooks
+SR.NO.             Hook                Purpose
+
+1                  useState            Manage simple component state
+2                  useReducer          Manage complex state logic
+3                  useContext          Share state between components
+4                  useRef              Store values without triggering re-renders
+
+
+## 51 - useState vs useReducer
+## 51.1 - What is useState ?
+- useState is a React Hook used to store and update data in a component.
+- EXAMPLE - Counter value, Input field value, Show / Hide password, Toggle button
+## 51.2 - What is useReducer?
+- useReducer is also a React Hook. It is used to manage complex state logic.
+- When we have multiple actions to update the same state, useReducer can make our code easier to manage.
+- EXAMPLE - Shopping cart, Bank account transactions, Multiple form fields, Complex counter logic
+
+SR.NO.      useState                                  useReducer
+1           Simple state management                   Complex state management
+2           Uses setState                             Uses dispatch
+3           Easy to understand                        Slightly more complex
+4           Good for simple values                    Good for multiple related actions
+5           State update logic is inside component    State update logic is in reducer function
+
+## 52 useMemo vs useCallback
+
+
+
+
+
+
+
+
+
