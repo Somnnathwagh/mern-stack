@@ -1,53 +1,3 @@
-<!-------------------------------------------TOPIC------------------------------------------------->
-## 1 . React.js Fundamentals                     LINE NO.
-What is React.js?    
-Features of React
-Advantages of React
-React vs Angular
-React vs JavaScript
-SPA (Single Page Application)
-MPA (Multi Page Application)
-Virtual DOM
-Real DOM
-Virtual DOM vs Real DOM
-React Architecture
-React Installation
-Node.js and NPM
-Vite Setup
-Create React App (Legacy)
-Project Structure
-JSX
-JSX Rules
-Expressions in JSX
-Rendering Elements
-React Fragments
-Components
-Functional Components
-Component Naming Rules
-Component Reusability
-
-
-## 2. Components & Props
-What are Components?
-Functional Components
-Props
-Passing Props
-Props Destructuring
-Default Props
-Read-only Props
-Props vs State
-Parent to Child Communication
-Child to Parent Communication
-Component Composition
-Reusable Components
-Conditional Rendering
-List Rendering
-Keys in React
-Why Keys are Important?
-
-
-<!-------------------------------------------TOPIC------------------------------------------------->
-
 <!--/////////////////////////////////////////////1 . React.js Fundamentals //////////////////////////-->
 1 - what is react js 
 ## react.js is a javascript library used to build fast, interactive, user friendly web applications.
@@ -807,6 +757,8 @@ export default App;
 ## Without keys, React cannot reliably match list items between renders.
 
 
+<!--------------------------4. React Hooks (Very Important) ------------------------------------------>
+
 36 - what is Hooks
 ## hooks are the sepcial function in react that allow us to use react feacture like state and lifecycle in functional components.
 
@@ -833,6 +785,8 @@ function App() {
 }
 export default App;
 -->
+
+
 
 37 - Rules of Hooks
 Rule 1: Only Call Hooks at the Top Level
@@ -1133,13 +1087,59 @@ SR.NO.      useEffect                                  useLayoutEffect
 6           Better default choice                       Use only when necessary
 
 
+54 - What is State? 
+-- State is an object or a value that stores data inside a React component.
+-- example -- Counter value, User login status, Shopping cart products, Product quantity, Form input values, Dark Mode / Light Mode.
+-- benifits --
+1 - store dyanamic data
+2 - Updates the UI automatically when state changes.
+3 - Manages user interactions.
+4 - Helps create interactive applications.
+5 - Maintains data between component renders.
+
+55 - Local State
+## Local State means managing data within a single component without sharing it with other components.
+## It is used to store and manage data that is needed only inside that component.
+## Example :- Counter value, Show / Hide password, Dropdown open / close, Form input values, Toggle buttons, Modal open / close
+
+** Why do we use Local State
+## Suppose we are creating a React application. We have different components: Navbar, Login Form, Product List, Shopping Cart, Footer
+
+-- Suppose we want to show or hide a password inside the Login Form. This password visibility state is required only inside the Login Form component. There is no need to share this state with Navbar, Product List or Footer. So, we can use Local State to manage this data inside the Login Form component.
+
+-- Benefits of Local State:
+1 - Manages component-specific data.
+2 - Keeps state logic inside the component.
+3 - Avoids unnecessary sharing of data.
+4 - Makes components easier to maintain.
+5 - Helps create interactive UI elements.
 
 
+56 - Global State
+## Global State is a state that can be shared and accessed by multiple components in a React application.
+## It is used to manage data that is needed in different parts of the application.
+## Example :- User Login Information, Shopping Cart Data, Dark Mode / Light Mode, User Profile Information, 
+Language Preferences, Notifications.
 
+-- Suppose we are creating an e-commerce application. We have different components: Navbar, Product List, Shopping Cart, Profile,Checkout Page, Footer
+-- Suppose a user adds a product to the shopping cart. We want to display the cart count in the Navbar and the product details on the Shopping Cart page. If we manage this data separately in every component, it becomes difficult to maintain. We can use Global State to store the shopping cart data in one place and share it with multiple components.
 
+-- Benefits of Global State:
+1 - Shares data between multiple components.
+2 - Avoids unnecessary prop drilling.
+3 - Maintains a single source of truth for shared data.
+4 - Makes state management easier in large applications.
+5 - Keeps shared data consistent across components.
 
+57 - State Updates
+## state updates are used to change data in a component and display the updated data in the ui.
+## EXAMPLE
+1 - Increasing or decreasing counter values.
+2 - Updating form input values.
+3 - Changing user information.
+4 - Adding or removing shopping cart products.
+5 - Showing or hiding a password.
+6 - Updating login status.
 
-
-
-
+58 - 
 
