@@ -19,7 +19,7 @@ var name="somnath";
  // operators 
  // arithmatic 
  //
-
+ 
  let a = 5;
  let b = 38;
  console.log("addition is ", a + b); // addition is 43

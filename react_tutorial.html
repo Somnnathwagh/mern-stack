@@ -64,7 +64,7 @@ SR.NO.   JavaScript.js                                       React.js
 6 - SPA (Single Page Application)
 ## A Single Page Application is a web application that loads a single HTML page and dynamically updates its content without reloading the entire webpage.
 
-## example 
+## EXAMPLE  
 <!--
 import React, { useState } from 'react';
 function App() {
@@ -89,9 +89,8 @@ export default App;
 -->
 7 - MPA (Multi Page Application)
 ## MPA is a type of web application where each page has a seprate HTML document.
-## mpa is a type of web application where each page has a seprate html document
 ## when a user clicks on an link to navigate to another page the browser sends a new request to the server and server returns a new html page 
-## example
+## EXAMPLE
 <!-- 
 function Home() {
   return (
@@ -167,11 +166,11 @@ my-react-app/
 └── vite.config.js
 
 ** node_modules - the node_modules folder contains all the installed packages and dependencies requried by our project
-example - react, react dom, vite, other installed libraries
+EXAMPLE - react, react dom, vite, other installed libraries
 ** public - the public folder stores static files that can be accessed directly by the bowser.
-example - images, icons, favicon, other static files
+EXAMPLE - images, icons, favicon, other static files
 ** src - the folder contains the main source code of our react application
-example - components, css file, js file, img and assets
+EXAMPLE - components, css file, js file, img and assets
 ** App.js - App.js is the main react component where we write our application ui
 
 EXAMPLE 
@@ -193,7 +192,6 @@ EXAMPLE
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
-
 ReactDOM.createRoot(
   document.getElementById('root')
 ).render(
@@ -208,7 +206,6 @@ h1 {
   color: blue;
   text-align: center;
 }
-
 p {
   color: gray;
 }
@@ -233,7 +230,6 @@ EXAMPLE
   </head>
   <body>
     <div id="root"></div>
-
     <script
       type="module"
       src="/src/main.jsx">
@@ -257,21 +253,17 @@ EXAMPLE
   }
 }
 -->
-
 ** vite.config.js - it contains configrations settings for the vite development and build process
 EXAMPLE
 <!--
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-
 export default defineConfig({
   plugins: [react()],
 });
 -->
-
 14 - JSX
 ## jsx stand for javascript xml its a syntax extension for javascript that allows us to write html-like code inside javascript
-
 15 - JSX Rules
 ## Rule 1: Return Only One Parent Element
 <!--
@@ -516,7 +508,7 @@ export default App;
 ## props are read - only. 
 ## we cannot change props 
 
-** example - Parent Component sends a name.
+** EXAMPLE - Parent Component sends a name.
              Child Component receives that name.
              Child Component displays that name.
 
@@ -606,7 +598,7 @@ export default App;
 26 - Read-only Props
 ## props are read-only in react. it means we can not change the props value inside the child component
 
-example
+EXAMPLE
 <!--
 function Student({ name }) {
   return <h1>Student Name: {name}</h1>;
@@ -634,7 +626,7 @@ export default App;
 28 - Parent to Child Communication
 ## parent to child communication means passing data from a parent components to a child components using props.
 
-## example :-
+## EXAMPLE :-
 --parent component has a student name
 --parent sends that student name to child components
 --child components receives and display the Name
@@ -664,7 +656,7 @@ export default Parent;
 29 - Child to Parent Communication
 ## child to parent communication means sending data from a child component to a parent component using a function passed through props.
 
-## example :-
+## EXAMPLE :-
 --Parent component creates a function.
 --Parent passes that function to the child.
 --Child calls the function and sends a message.
@@ -705,7 +697,7 @@ export default App;
 
 32 - Conditional Rendering
 ## conditional rendaring means displaying diffrent UI element based on a condition
-example -  user login ( admin login , student login, vendor login, etc, )
+EXAMPLE -  user login ( admin login , student login, vendor login, etc, )
 
 33 - List Rendering
 ## list rendering means displaying multiple items on the screen using an array.
@@ -768,7 +760,7 @@ EXAMPLE -
 3 - We use useRef to store values or access DOM elements.
 4 - We use useContext to share data between components.
 
-example
+EXAMPLE
 <!--
 import { useState } from "react";
 function App() {
@@ -815,7 +807,7 @@ function User() {
 ## useState is used to store data in a component and update the UI when that data changes.
 ## It helps us store data and update that data whenever needed. When the state changes, React re-renders the component and updates the UI.
 
-example - counter app 
+EXAMPLE - counter app 
 
 39 - useEffect
 ## useeffect is a build in react hook used to handle side effects in functional components
@@ -898,7 +890,7 @@ Add products, Remove products, Increase product quantity, Decrease product quant
 ## useLayoutEffect is a React Hook that runs after React updates the DOM but before the browser paints the screen.
 ## It is used when we need to perform some operations related to the DOM before the user sees the updated screen.
 ## Suppose we are creating a website where we need to calculate the height, width or position of an element.
-For example:
+For EXAMPLE:
 1 - Measure element height.
 2 - Measure element width.
 3 - Calculate element position.
@@ -988,7 +980,7 @@ We can use a Dependency Array to control when these operations should execute.
 
 49 - Cleanup Function
 ## A Cleanup Function in React is a function returned from useEffect or useLayoutEffect that is used to clean up or remove something before an effect runs again or when a component is removed from the screen.
-## For example: Clear timers, Remove event listeners, Cancel API requests, Clear subscriptions, Stop intervals.
+## For EXAMPLE: Clear timers, Remove event listeners, Cancel API requests, Clear subscriptions, Stop intervals.
 
 ## Suppose we are creating a React application.
 We have a component that starts a timer using setInterval().
@@ -1007,7 +999,7 @@ To avoid these problems, we use a Cleanup Function.
 ## 50.1- What is State Management?
 - State Management is the process of managing, storing and updating data in a React application.
 - In simple words, State Management helps us store data and update the UI whenever that data changes.
-- For example, suppose we are creating an e-commerce application, We need to manage different types of data:User information, Shopping cart products, Product quantity, Login status, Theme (Dark Mode / Light Mode), Form input values, We can use React Hooks to manage this data.
+- For EXAMPLE, suppose we are creating an e-commerce application, We need to manage different types of data:User information, Shopping cart products, Product quantity, Login status, Theme (Dark Mode / Light Mode), Form input values, We can use React Hooks to manage this data.
 
 ## 50.2 - Why do we use State Management?
 - Suppose we are creating a shopping application. We have multiple components: Navbar, Product List, Product Details, Shopping Cart, Checkout Page 
@@ -1053,9 +1045,9 @@ SR.NO.      useState                                  useReducer
 
 ## 52 useMemo vs useCallback
 ## 52.1 usememo - useMemo is a React Hook used to optimize performance by remembering the result of an expensive calculation.
-- example - Calculating total price, Filtering large lists of products, Sorting large amounts of data, Performing expensive calculations.
+- EXAMPLE - Calculating total price, Filtering large lists of products, Sorting large amounts of data, Performing expensive calculations.
 ## 52.2 useCallback - useCallback is a React Hook used to remember a function between renders.
-## example - Passing functions to child components, Optimizing components using React.memo, Preventing unnecessary function reference changes, Passing callback functions to other Hooks.
+## EXAMPLE - Passing functions to child components, Optimizing components using React.memo, Preventing unnecessary function reference changes, Passing callback functions to other Hooks.
 
 SR.NO.      useMemo                                  useCallback
 1           Remembers a calculated value             Remembers a function reference
@@ -1063,15 +1055,15 @@ SR.NO.      useMemo                                  useCallback
 3           Returns a memoized value                 Returns a memoized function
 4           Executes a calculation when              Returns a new function when
             dependencies change                      dependencies change
-5           Example: Filtering products              Example: Click handler
+5           EXAMPLE: Filtering products              EXAMPLE: Click handler
 
 
 ## 53 useEffect vs useLayoutEffect
 ## 53.1 - useeffect :- useEffect is a React Hook used to perform side effects in a functional component.
-## example:- Fetching API data, Updating document title, Setting timers, Adding event listeners, Working with subscriptions.
+## EXAMPLE:- Fetching API data, Updating document title, Setting timers, Adding event listeners, Working with subscriptions.
 
 ## 53.2 - useLayoutEffect:- useLayoutEffect is a React Hook used to perform side effects before the browser displays the updated screen.
-## example :- Measuring element height and width, Getting element positions, Adjusting element dimensions, Positioning tooltips, Preventing visual flickering during layout changes.
+## EXAMPLE :- Measuring element height and width, Getting element positions, Adjusting element dimensions, Positioning tooltips, Preventing visual flickering during layout changes.
 
 
 SR.NO.      useEffect                                  useLayoutEffect
@@ -1089,7 +1081,7 @@ SR.NO.      useEffect                                  useLayoutEffect
 
 54 - What is State? 
 -- State is an object or a value that stores data inside a React component.
--- example -- Counter value, User login status, Shopping cart products, Product quantity, Form input values, Dark Mode / Light Mode.
+-- EXAMPLE -- Counter value, User login status, Shopping cart products, Product quantity, Form input values, Dark Mode / Light Mode.
 -- benifits --
 1 - store dyanamic data
 2 - Updates the UI automatically when state changes.
@@ -1100,7 +1092,7 @@ SR.NO.      useEffect                                  useLayoutEffect
 55 - Local State
 ## Local State means managing data within a single component without sharing it with other components.
 ## It is used to store and manage data that is needed only inside that component.
-## Example :- Counter value, Show / Hide password, Dropdown open / close, Form input values, Toggle buttons, Modal open / close
+## EXAMPLE :- Counter value, Show / Hide password, Dropdown open / close, Form input values, Toggle buttons, Modal open / close
 
 ** Why do we use Local State
 ## Suppose we are creating a React application. We have different components: Navbar, Login Form, Product List, Shopping Cart, Footer
@@ -1118,7 +1110,7 @@ SR.NO.      useEffect                                  useLayoutEffect
 56 - Global State
 ## Global State is a state that can be shared and accessed by multiple components in a React application.
 ## It is used to manage data that is needed in different parts of the application.
-## Example :- User Login Information, Shopping Cart Data, Dark Mode / Light Mode, User Profile Information, 
+## EXAMPLE :- User Login Information, Shopping Cart Data, Dark Mode / Light Mode, User Profile Information, 
 Language Preferences, Notifications.
 
 -- Suppose we are creating an e-commerce application. We have different components: Navbar, Product List, Shopping Cart, Profile,Checkout Page, Footer
@@ -1141,5 +1133,239 @@ Language Preferences, Notifications.
 5 - Showing or hiding a password.
 6 - Updating login status.
 
-58 - 
+58 - State Immutability
+## it means we should not directly change the orignal state in react
+## instend, we create a new object, array, or value with updated data 
+## we use the state update function to update the state 
+
+## EXAMPLE - counter value, user name, user login status, shopping cart product, product quentity, form input values
+
+58 - State Lifting
+## State Lifting means moving state from a child component to its common parent component.
+## We use State Lifting when two or more components need to share the same data.
+## The parent component manages the state and passes the data to child components using props.
+
+## EXAMPLE - 
+1 - Sharing user information between components.
+2 - Shopping cart product quantity.
+3 - Login status.
+4 - Search input and search results.
+5 - Selected product information.
+6 - Dark Mode / Light Mode.
+
+
+59 - Passing State Between Components
+## Passing State Between Components means sharing state data from one component to another component.
+## In React, we use Props to pass data from a parent component to a child component.
+## We can also pass state update functions from parent to child components.
+## This allows child components to access and update the state managed by the parent.
+
+## EXAMPLE
+1 - Passing username from Parent to Child.
+2 - Passing login status between components.
+3 - Sharing shopping cart products.
+4 - Passing product quantity.
+5 - Sharing counter values.
+6 - Passing user profile information.
+
+
+60 - Prop Drilling
+## Prop Drilling means passing data from a parent component to a deeply nested child component through multiple components using props.
+## Sometimes, we need to pass data to a component that is several levels below the parent.
+## To send that data, we pass props through every component in between.
+## This process is called Prop Drilling.
+
+
+## EXAMPLE -
+1 - Passing username between components.
+2 - Passing user profile information.
+3 - Sharing login status.
+4 - Passing shopping cart data.
+5 - Sharing theme (Dark Mode / Light Mode).
+6 - Passing product information.
+
+
+61 - Context API
+## Context API is a React feature used to share data between multiple components.
+## It allows us to share data without passing props manually through every component.
+## We can create a common place to store data and access that data from different components.
+## Context API helps us avoid Prop Drilling.
+
+
+## EXAMPLE - 
+1 - User login information.
+2 - Username and user profile.
+3 - Dark Mode / Light Mode.
+4 - Language selection.
+5 - Shopping cart data.
+6 - Theme settings.
+
+
+62 - Redux
+## redux is a javascript library used to manage state in a application
+## it helps us store application data in one central place called a store
+## diffrent components can access the data from the store 
+## components can also update the data by sending actions
+## Redux is commonly used with React to manage shared or global state.
+
+## EXAMPLE - 
+1 - User login information.
+2 - Shopping cart products.
+3 - Product quantity.
+4 - User profile information.
+5 - Application theme (Dark Mode / Light Mode).
+6 - E-commerce order information.
+
+
+## Why do we use Redux?
+-- Suppose we are creating a React E-commerce application, We have different components:Navbar, Product List, Product Details, Shopping Cart, Checkout
+
+--Suppose a user adds a product to the Shopping Cart.
+Now, we want to show the cart quantity in the Navbar.
+But the Navbar and Shopping Cart are different components.
+If we use local state, sharing data between these components can become difficult.
+If we use props, we may face Prop Drilling.
+To solve this problem, we can use Redux.
+1 - First, we create a Redux Store.
+2 - The Store keeps the application state.
+3 - Components can access the state from the Store.
+4 - Components send Actions when they want to update the state.
+5 - Redux updates the state.
+6 - React displays the updated data.
+
+This process is called State Management using Redux.
+
+## Important Parts of Redux
+1 - Store - Stores the application state.
+2 - Action - Tells Redux what change we want to make.
+3 - Reducer - Decides how the state should change.
+4 - Dispatch - Sends an Action to Redux.
+5 - Selector - Helps components read data from the Store.
+
+
+63 - Redux Toolkit
+## Redux Toolkit is the official and recommended way to write Redux code in React applications.
+## It makes Redux easier and reduces the amount of code we need to write.
+## It provides simple functions to create a Store, manage state, and update data.
+## Redux Toolkit helps us manage global state in a React application.
+## It is built on top of Redux.
+
+## important parts of redux Toolkit
+1 - configureStore() - Creates the Redux Store.
+2 - createSlice() - Creates a slice with initial state and reducers.
+3 - Provider - Makes the Store available to React components.
+4 - useSelector() - Reads data from the Store.
+5 - useDispatch() - Sends Actions to update the state.
+
+
+## install redux 
+npm install @reduxjs/toolkit react-redux
+
+
+64 - useSelector
+## useSelector is a Hook provided by the React-Redux library.
+## It is used to access or read data from the Redux Store.
+## It allows a React component to get the required state from the Redux Store.
+## When the selected state changes, React-Redux updates the component automatically.
+
+## EXAMPLE - 
+1 - Getting counter value from Redux Store.
+2 - Getting username.
+3 - Getting login status.
+4 - Getting shopping cart products.
+5 - Getting product quantity.
+6 - Getting user profile information.
+
+
+65 - useDispatch
+## useDispatch is a Hook provided by the React-Redux library.
+## It is used to send Actions to the Redux Store.
+## It helps us update the state stored inside the Redux Store.
+## We use useDispatch() when we want to perform an action like increasing a counter, deleting a product, or adding a product to a cart.
+
+## EXAMPLE - 
+1 - Increase counter value.
+2 - Decrease counter value.
+3 - Add products to shopping cart.
+4 - Remove products from shopping cart.
+5 - Update user information.
+6 - Change Dark Mode / Light Mode.
+
+66 - Redux Store
+## Redux Store is a central place where we store the application's Data.
+## It manages the global state of a React application.
+## Different components can access the data from the Redux Store.
+## Components can send Actions to update the data inside the Store.
+## We create a Redux Store using configureStore() in Redux Toolkit.
+
+## We use configureStore() from Redux Toolkit to create a Redux Store.
+
+EXAMPLE:
+1 - User login information.
+2 - Shopping cart products.
+3 - Product quantity.
+4 - User profile information.
+5 - Dark Mode / Light Mode.
+6 - Application settings.
+7 - Order information.
+
+
+## EXAMPLE
+<!-- 
+import { configureStore } from "@reduxjs/toolkit";
+import counterReducer from "./counterSlice";
+export const store = configureStore({
+  reducer: {
+    counter: counterReducer
+  }
+});
+-->
+
+67 - Reducers
+## 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

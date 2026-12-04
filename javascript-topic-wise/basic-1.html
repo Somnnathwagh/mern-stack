@@ -1,0 +1,136 @@
+1 - Node.js
+## node js is javascrpt runtime environment 
+## it allow us to run javascript code outside the browser
+## normally, js run inside a browser like crome
+## but node js we can run javascript on a computer or server
+## node.js is mainly used to build backend application and api
+## node js is built on chrome v8 javascript Engine
+
+## EXAMPLE - 
+1 - creating backend application
+2 - creating rest api
+3 - connection with browser
+4 - building web server 
+5 - creating real time chat application
+6 - building authentication System
+7 - Handling file Operations
+
+
+2 - Node.js Architecture
+## Node.js Architecture explains how Node.js works internally.
+## It explains how Node.js handles multiple client requests.
+## Node.js uses an Event Loop, Call Stack, Callback Queue and Thread Pool to handle operations.
+## Node.js uses a single main JavaScript thread to execute JavaScript code.
+## It uses a non-blocking and event-driven architecture.
+## It can handle multiple requests without waiting for every operation to finish.
+
+## Node.js Architecture is based on an event-driven and non-blocking I/O model. It uses the V8 Engine to execute JavaScript and libuv to handle asynchronous operations. The Event Loop manages callbacks, while the Thread Pool handles certain background tasks. This architecture helps Node.js handle multiple requests efficiently.
+
+## EXAMPLE - 
+1 - Handling multiple user requests.
+2 - Reading files.
+3 - Connecting with databases.
+4 - Processing API requests.
+5 - Handling multiple users on a website.
+6 - Sending and receiving data from servers.
+
+
+3 - Features of Node.js
+
+1 - Asynchronous and Non-Blocking I/O: Handles multiple operations without waiting for one task to finish.
+2 - Event-Driven Architecture: Uses events and an event loop to manage operations.
+3 - Single-Threaded: Executes JavaScript using a single main thread.
+4 - High Performance: Uses Google's V8 JavaScript engine for fast execution.
+5 - Cross-Platform: Runs on Windows, Linux, and macOS.
+6 - Open Source: Freely available and supported by a large developer community.
+7 - NPM (Node Package Manager): Provides thousands of reusable packages and libraries.
+8 - Scalability: Can handle multiple client requests simultaneously.
+9 - Real-Time Applications: Useful for chat applications, online gaming, and live notifications.
+10 - JavaScript Everywhere: Allows developers to use JavaScript for both frontend and backend development.
+11 - Fast Processing: Efficiently handles multiple network requests.
+12 - Easy to Learn: Easy for developers who already know JavaScript.
+
+
+4 - V8 Engine
+## when we write js code the computer does not directly understand js. the v8 engine converts js code into machine code so the computer can execute it.
+
+## Why do we use V8 Engine?
+1 - It executes JavaScript code.
+2 - It converts JavaScript into machine code.
+3 - It makes JavaScript execution fast.
+4 - It manages memory.
+5 - It performs garbage collection.
+
+## V8 uses two important execution components:
+- Ignition: it is interpreter. It executes JavaScript using bytecode.
+- TurboFan: it is optimizing compiler. It optimizes frequently executed code.
+
+5 - Libuv
+## libuv is a c library used by node.js to handle asynchronous operation
+## EXAMPLE
+1 - Reading files.
+2 - Writing files.
+3 - Handling network operations.
+4 - Working with timers.
+5 - Managing asynchronous tasks. 
+
+6 - Event Loop in Node.js
+## the event loop is mechanism that allows node.js to handle multiple tasks without blocking the main js thread
+## EXAMPLE - Reading a file, Calling an API, Running a timer, Connecting to a database.
+
+## Why do we need the Event Loop?
+-- Imagine you are downloading a large file.
+** Without asynchronous execution:
+1 - JavaScript waits for the file to download.
+2 - Other operations cannot continue on that thread.
+3 - With Node.js asynchronous execution:
+4 - Node.js starts downloading the file.
+5 - It continues executing other code.
+6 - When the download finishes, its callback can execute.
+
+
+7 - Single Thread vs Multi Thread
+## THREAD - thread is a small unit of Execution inside a process
+
+## Single Thread - Single Thread means one main thread executes JavaScript code one task at a time.
+
+## EXAMPLE
+<!--
+console.log("Task 1");
+console.log("Task 2");
+console.log("Task 3");
+-->
+** Thread starts executing Task 1. Task 1 completes.
+** Thread executes Task 2. Task 2 completes.
+** Thread executes Task 3.
+
+## Multi Thread :- Multi Thread means multiple threads can execute tasks concurrently within the same process.
+
+## EXAMPLE :- 
+** Thread 1: Process user data.
+** Thread 2: Read a file.
+** Thread 3: Perform calculations. 
+
+
+## Is Node.js Single Thread or Multi Thread?
+Node.js is both Single Threaded and Multi Threaded, depending on what we are talking about.
+
+8 - Non-blocking I/O
+## Non-Blocking I/O means Node.js starts an I/O operation and continues executing other JavaScript code without waiting for that operation to finish.
+
+## 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
