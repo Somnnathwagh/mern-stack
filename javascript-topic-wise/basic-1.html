@@ -118,7 +118,100 @@ Node.js is both Single Threaded and Multi Threaded, depending on what we are tal
 8 - Non-blocking I/O
 ## Non-Blocking I/O means Node.js starts an I/O operation and continues executing other JavaScript code without waiting for that operation to finish.
 
-## 
+9 Blocking vs Non-Blocking
+## 1 - Blocking :- blocking means wait until the current task is completed. then execute the next task.
+EXAMPLE :-(Imagine you are standing in a bank queue.) Person 1 is doing bank work, Person 2 must wait, Person 3 must also wait, 
+Person 1 finishes, then Person 2 gets a chance.
+
+## 2 - Non Blocking :- Non-Blocking means: Don't wait for one task to finish. Continue doing 
+other tasks.
+EXAMPLE :- (Imagine you order food in a restaurant.) You order food, The waiter sends your order to the kitchen, You don't stand in the kitchen waiting, You can talk to friends or do other work, When food is ready, the waiter brings it.
+
+
+## SR.NO       Blocking                            Non-Blocking     
+1           Waits for task completion           Does not wait
+2           Synchronous operation               Usually asynchronous operation
+3           Next statement waits                Next statement can execute
+4           Can delay other work                Helps handle other work
+5           Example: readFileSync()             Example: readFile()
+
+
+10 REPL
+
+## REPL is write and execute JavaScript code directly without creating a JavaScript file.
+
+## EXAMPLE :- calculators : open cmd and write 10+20 , output will come 30 
+
+R - Read: Node.js reads your input.
+E - Eval: Node.js executes your code.
+P - Print: node.js is display the output 
+L - Loop: Node.js waits for your next input and repeats the process.
+ 
+11 Node.js Modules
+## A Module is a reusable piece of code that we can use in different files.
+
+## Types of Modules
+1 - Built-in Modules :- Modules provided by Node.js itself.
+EXAMPLE - fs, http, path, os
+2 - Local Modules :- Modules created by developers in their own project.
+EXAMPLE - user.js, product.js.
+3 - Third-Party Modules :- Modules installed from external packages.
+EXAMPLE - express, mongoose, cors.
+
+EXAMPLE
+my-app/
+│
+├── user.js
+├── product.js
+├── payment.js
+├── order.js
+└── app.js
+
+## Benifits 
+1 - Code reusability.
+2 - Easy to maintain.
+3 - Easy to debug.
+4 - Better code organization.
+5 - Avoid writing the same code again and again.
+
+
+12 - Core Modules
+## Core Modules are modules that are already provided by Node.js.
+## We don't need to install them using npm.
+## We can directly use them in our application with require() or import.
+
+** Important Core Modules in Node.js - 
+SR. NO.     Module        Purpose
+1           fs            Read and write files
+2           http          Create HTTP servers
+3           path          Handle file paths
+4           os            Get operating system information  
+5           url           Work with URLs
+6           events        Handle events
+7           crypto        Cryptographic operations
+8           stream        Handle streaming data
+9           util          Utility functions
+10          timers        Execute code after a delay or repeatedly
+
+
+13 - Global Objects
+## Global Objects are objects and functions that we can access anywhere in a Node.js application without importing them using require().
+
+** Important Global Objects in Node.js - 
+SR. NO.       Global Object             Purpose
+1             console                   Display messages
+2             process                   Get information about Node.js process
+3             __dirname                 Current directory path (CommonJS)
+4             __filename                Current file path (CommonJS)
+5             setTimeout()              Execute code after a delay
+6             setInterval()             Execute code repeatedly
+7             clearTimeout()            Cancel a timeout
+8             clearInterval()           Cancel an interval
+9             global                    Global namespace object
+10            Buffer                    Handle binary data
+
+14 - 
+
 
 
 
