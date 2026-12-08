@@ -1322,34 +1322,353 @@ export const store = configureStore({
 -->
 
 67 - Reducers
-## 
+## A Reducer is a JavaScript function that takes the current state and an action, then returns a new state.
+
+## why use reducers
+1 - State logic becomes complex.
+2 - Multiple actions update the same state.
+3 - We want to manage state in one place.
+4 - We want cleaner and more organized code.
+
+EXAMPLE
+<!--
+function reducer(state, action) {
+  switch (action.type) {
+    case "INCREMENT":
+      return state + 1;
+    case "DECREMENT":
+      return state - 1;
+    case "RESET":
+      return 0;
+    default:
+      return state;
+  }
+}
+-->
+
+68 - Actions
+## An Action is an object that describes what change should happen in the state.
+
+EXAMPLE :- 
+in a Counter App:
+- We want to increase the count.
+- We want to decrease the count.
+- We want to reset the count.
+
+<!-- 
+function reducer(state, action) {
+  switch (action.type) {
+
+    case "INCREMENT":
+      return state + 1;
+
+    case "DECREMENT":
+      return state - 1;
+
+    case "RESET":
+      return 0;
+
+    default:
+      return state;
+  }
+}
+-->
+
+69 - Slices
+A Slice is a place where we manage all the state-related logic of one feature.
+
+
+70 - Middleware
+Middleware is a function that runs between dispatching an Action and reaching the Reducer.
+
+EXAMPLE
+<!--
+const loggerMiddleware = (store) => (next) => (action) => {
+  console.log("Before Action:", store.getState());
+  console.log("Action:", action);
+  const result = next(action);
+  console.log("After Action:", store.getState());
+  return result;
+};
+export default loggerMiddleware;
+-->
+
+71 - Zustand
+## Zustand is a small and simple state management library for React applications.
+## Zustand helps us manage and share data between multiple React components without passing props from parent to child again and again.
+
+## For example, imagine you have an e-commerce website:
+1 - Navbar displays the cart quantity.
+2 - Product page adds products to the cart.
+3 - Cart page displays all added products.
+
+## Why do we use Zustand
+1 - It is easy to learn.
+2 - It requires less code.
+3 - We don't need Redux Provider.
+4 - Multiple components can access the same state.
+5 - It supports simple and complex state management.
+
+
+
+<!--**************************  6. React Router ***********************************-->
+72 - What is React Router?
+## React Router is a library used in React JS to navigate between different pages or components without reloading the entire website.
+
+## explanation 
+- Imagine you have a website with 3 pages: Home, About, Contact
+- When you click on the About button, the About page opens.
+- When you click on the Contact button, the Contact page opens.
+- React Router helps us do this navigation without refreshing the entire browser page.
+
+## Why do we use React Router?
+1 - Navigating between different pages.
+2 - Changing URLs without reloading the website.
+3 - Creating Single Page Applications (SPA).
+4 - Passing dynamic values through URLs.
+5 - Managing nested routes.
+
+
+## imp terms 
+1 - BrowserRouter - Enables routing in the application
+2 - Routes - Contains all route definitions
+3 - Route - Defines a URL and its component
+4 - Link - Navigates from one page to another
+5 - path - Defines the URL
+6 - element - Defines which component to display
+
+## install - npm install react-router
+
+## EXAMPLE
+<!--
+App.jsx
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link
+} from "react-router";
+
+import Home from "./Home";
+import About from "./About";
+import Contact from "./Contact";
+
+function App() {
+  return (
+    <BrowserRouter>
+
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+
+    </BrowserRouter>
+  );
+}
+
+export default App;
 
 
 
 
+about.jsx
+function About() {
+  return <h1>Welcome to About Page</h1>;
+}
+
+export default About;
+-->
+
+73 - BrowserRouter
+## BrowserRouter is a component in React Router that enables navigation between different pages or components using the browser's URL.
+
+## explaiantion
+- BrowserRouter is like a main container for routing in our React application.
+- It helps React understand the browser URL and display the correct component 
+according to that URL.
+- For example: / → Home page, /about → About page, /contact → Contact page
+
+74 - Routes
+## Routes is a component in React Router that is used to group and manage multiple Route components in a React application.
+
+## Routes is a container that holds all the Route definitions.
+
+75 - Route
+## Route is used to define which React component should be displayed for a specific URL.
+
+76 - Link
+## Link is a component in React Router used to navigate from one page to another without reloading the entire webpage.
+
+77 - NavLink
+## NavLink is a component in React Router used to navigate between different pages. 
+## It also helps us identify which navigation link is currently active.
+
+## explanaition - 
+- Suppose you have a website with three pages: Home, About, Contact
+- When you click on About, the About page opens.
+- At the same time, the About link can change its color to blue to show that it is the currently active page.
+
+## why use 
+1 - Navigating between different pages.
+2 - Highlighting the active navigation link.
+3 - Creating navigation menus.
+4 - Improving user experience.
+5 - Applying different CSS styles to active links.
+
+## EXAMPLE
+<!--  
+import { NavLink } from "react-router";
+function Navbar() {
+  return (
+    <nav>
+      <NavLink to="/">Home</NavLink>
+      <NavLink to="/about">About</NavLink>
+      <NavLink to="/contact">Contact</NavLink>
+    </nav>
+  );     
+}
+export default Navbar;
+-->
 
 
+78 - useNavigate
+## useNavigate() is a hook in React Router that allows us to navigate from one page to another programmatically.
+
+## why Use
+1 - Navigate to another page after login.
+2 - Redirect users after form submission.
+3 - Navigate after successful registration.
+4 - Navigate after logout.
+5 - Go back to the previous page.
+6 - Navigate when a button is clicked.
+
+## EXAMPLE
+<!--
+import { useNavigate } from "react-router";
+function Home() {
+  const navigate = useNavigate();
+  return (
+    <div>
+      <h1>Welcome to Home Page</h1>
+      <button onClick={() => navigate("/about")}>
+        Go to About
+      </button>
+      <button onClick={() => navigate("/contact")}>
+        Go to Contact
+      </button>
+    </div>
+  );
+}
+export default Home;
+-->
+
+79 - useParams
+## useParams is used to react router used to access dyamamic parameter from the current URL.
+
+## why Use
+1 - Getting user IDs from URLs.
+2 - Displaying product details using product IDs.
+3 - Displaying student details using student IDs.
+4 - Creating dynamic pages.
+5 - Fetching data based on URL parameters.
+
+## EXAMPLE
+<!-- 
+User.jsx
+
+import { useParams } from "react-router";
+function User() {
+  const { id } = useParams();
+  return (
+    <div>
+      <h1>User Details</h1>
+      <h2>User ID: {id}</h2>
+    </div>
+  );
+}
+export default User;
+
+-->
+
+<!--
+App.jsx
+import {
+  BrowserRouter,
+  Routes,
+  Route
+} from "react-router";
+import User from "./User";
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/user/:id"
+          element={<User />}
+        />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+export default App;
+-->
+
+80 - useLocation
+## useLocation() helps us get information about the current URL.
+
+## Using useLocation(), we can get:
+1 - Current pathname: /about
+2 - Search parameters: ?name=rahul
+3 - Hash: #section1
+4 - Navigation state: Data passed during navigation.
+
+## why use - 
+1 - To get the current URL.
+2 - To get the current pathname.
+3 - To read query parameters.
+4 - To access navigation state.
+5 - To track page changes.
+6 - To display different information based on the current location.
+
+## EXAMPLE
+<!--
+import { useLocation } from "react-router";
+function Home() {
+  const location = useLocation();
+  return (
+    <div>
+      <h1>Home Page</h1>
+
+      <h2>Current Path:</h2>
+
+      <p>{location.pathname}</p>
+    </div>
+  );
+}
+export default Home;
+-->
+
+81 - useSearchParams
+## its used to read and update query parameters in the browser URL.
+
+## why use 
+1 - Filtering products.
+2 - Searching products by name.
+3 - Sorting products by price.
+4 - Managing pagination.
+5 - Reading query parameters from the URL.
+6 - Updating URL filters without reloading the entire page.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+82 - 
 
 
 
