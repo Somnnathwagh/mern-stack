@@ -1668,23 +1668,237 @@ export default Home;
 6 - Updating URL filters without reloading the entire page.
 
 
-82 - 
+82 - Nested Routes
+## Nested Routes means creating one route inside another route.
+
+## understand url 
+URL                           What will display?
+/dashboard                    Dashboard
+/dashboard/profile            Dashboard + Profile
+/dashboard/settings           Dashboard + Settings
+/dashboard/orders             Dashboard + Orders
+
+<!--
+<Route path="/dashboard" element={<Dashboard />}>
+  <Route path="profile" element={<Profile />} />
+</Route>
+-->
+<!--
+<Route path="/dashboard" element={<Dashboard />}>
+  <Route path="settings" element={<Settings />} />
+</Route>
+-->
+<!--
+<Route path="/dashboard" element={<Dashboard />}>
+  <Route path="orders" element={<Orders />} />
+</Route>
+-->
+
+
+83 - Dynamic Routing
+## Dynamic Routing means creating routes where some part of the URL can change dynamically.
+
+
+
+84 - Protected Routes
+## Protected Routes are routes that allow only authenticated users to access specific pages.
+
+## why Use
+1 - Protect private pages.
+2 - Prevent unauthorized users from accessing the Dashboard.
+3 - Allow only logged-in users to access specific pages.
+4 - Improve application security.
+
+85 - Private Routes
+## A Private Route allows only authenticated users to access specific pages.
+
+86 - 404 Page
+## A 404 Page is a page displayed when a user tries to visit a URL that does not exist in our application.
+
+87 - Programmatic Navigation
+## Programmatic Navigation means navigating from one page to another page using JavaScript code instead of clicking a normal Link.
+
+## why use 
+1 - Redirecting users after successful login.
+2 - Redirecting users after successful form submission.
+3 - Navigating after registration.
+4 - Redirecting users after logout.
+5 - Navigating after performing an action.
+
+
+88 - Outlet
+## Outlet is a component used to render child routes inside a parent route.
+
+## why use - 
+We use Outlet to display different child pages inside a common layout.
+
+## real life example 
+- Imagine you have an Admin Dashboard.
+- Every page has: Same Navbar, Same Sidebar, Same Footer, Different page content
+- When you click Dashboard, Dashboard content appears. When you click Profile, Profile content appears. We use Outlet to display this changing content without repeating the Navbar and Sidebar.
 
 
 
 
+<!-----------------------API Integration---------------------------------------------------------->
+89 - What is API
+## api stands for application programming interface 
+## It allows two applications to communicate and exchange data.
+
+
+## why Use
+1 - Getting data from a server.
+2 - Sending data to a server.
+3 - Login and Registration.
+4 - Fetching product details.
+5 - Displaying user information.
+6 - Saving form data.
+7 - Getting weather information.
+
+
+90 - REST API
+## REST stands for Representational State Transfer.
+## A REST API is a way for frontend and backend applications to communicate over HTTP using standard methods like GET, POST, PUT, PATCH and DELETE.
+
+91 - HTTP Methods (GET, POST, PUT, PATCH, DELETE)
+91.1 -  What is GET?
+-- GET method is used to retrieve or fetch data from the server.
+EXAMPLE - display all users, display all product
+
+91.2 - What is POST?
+-- POST method is used to create new data on the server.
+EXAMPLE - register new user, add a new product
+
+91.3 - What is PUT?
+-- PUT method is used to replace an existing resource with new data.
+
+91.4 - What is PATCH?
+-- PATCH method is used to update only specific fields of existing data.
+
+91.5 - What is DELETE?
+-- DELETE method is used to remove existing data from the server.
+EXAMPLE - delete a user, remove a product
+
+
+92 - Fetch API
+Fetch API is a JavaScript feature used to send HTTP requests and receive data from a server.
+
+
+93 - Axios
+## Axios is a JavaScript library used to make HTTP requests to a server.
+
+## why Use
+1 - Getting data from the server.
+2 - Sending data to the server.
+3 - Creating new users.
+4 - Updating existing users.
+5 - Deleting users.
+6 - Handling API errors.
+7 - Sending authentication tokens.
+ 
+
+94 - Axios vs Fetch
+94.1 - What is Fetch?
+## Fetch is a built-in JavaScript function used to send HTTP requests and get data from an API.
+
+## When we want to get data from a server, we use Fetch.
+- Fetch is already available in modern browsers.
+- We don't need to install any package.
+- It supports GET, POST, PUT, DELETE requests. 
+
+94.2 - What is Axios?
+## Axios is a JavaScript library used to make HTTP requests to APIs.
+
+## Axios also helps us get data from a server, just like Fetch. But Axios provides some additional features and makes API handling easier.
+
+install - npm install axios
+
+
+94.3 - Difference
+
+SR.NO      Features           Fetch                 Axios
+1          Type               Built-in API          External library
+2          Installation       Not required          Required
+3          JSON conversion    Manual                Automatic
+4          Error handling     Manual HTTP           Automatically rejects 
+                              status check          HTTP error statuses
+5          Request timeout    AbortController       Built-in timeout option
+6          Interceptors       Not built-in          Available
+7          Upload progress    More manual           Built-in support
+8          Browser support    Modern browsers       Broad browser support
 
 
 
+95 Async / Await
+## Async and Await are JavaScript keywords used to handle asynchronous operations.
+
+## When we call an API, it takes some time to get data from the server.
+## Instead of waiting in a complicated way using multiple .then() methods, we can use async and await to write clean and readable code.
 
 
+96 Promise Handling
+## A Promise is a JavaScript object that represents the result of an asynchronous operation.
+
+97 - API Error Handling
+## API error handling is a process of catching API errors and displaying proper error messages to users.
+
+-- Why do we use try-catch?
+## We use try-catch to handle errors and prevent unexpected application behavior.
+
+## Types of API Errors
+400 - Bad request
+401 - unauthorized
+403 - forbidden
+404 - data Not found
+500 - internal server error
+network error - internet or connection problem
+
+98 - Loading State
+## Loading State means showing a message or animation while data is loading from an API.
+
+## why use 
+1 - Users know that data is loading.
+2 - It improves user experience.
+3 - It prevents users from thinking the application is stuck.
+4 - It provides feedback while waiting for API responses.
+
+99 - Error State
+## Error State is used to store and display error messages when an API request or application operation fails.
 
 
+100 - Response Handling
+## API Response Handling means receiving, checking, processing, and displaying data returned by the server.
+
+## why use 
+1 - To check API success or failure.
+2 - To receive server data.
+3 - To display API data in the UI.
+4 - To handle different HTTP status codes.
+5 - To show proper messages to users.
+ 
+
+101 - Axios Interceptors
+## Axios Interceptor is a function that executes automatically before a request or after receiving a response.
+
+## types 
+1 -  Request Interceptor
+## Request Interceptor runs before sending an API request to the backend.
+
+2 - Response Interceptor
+## Response Interceptor runs after receiving a response from the backend.
 
 
+102 API Authentication
+## API Authentication is a process used to verify whether a user is a valid user or not before allowing them to access protected data.
 
+## EXAMPLE - Login to Amazon. You need to log in before accessing your personal orders.
 
+103 - JWT
+## JWT stands for JSON Web Token. It is a token format commonly used for authentication between frontend and backend.
 
+104 - CORS 
+## CORS stands for Cross-Origin Resource Sharing.
+## CORS is a browser security mechanism that controls whether a frontend application can access resources from a different origin (domain, protocol, or port).
 
-
-
+105 - Environment Variables
+## Environment Variables are configuration values used to manage application settings outside the source code.
