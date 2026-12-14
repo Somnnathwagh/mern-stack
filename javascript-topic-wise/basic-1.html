@@ -210,13 +210,92 @@ SR. NO.       Global Object             Purpose
 9             global                    Global namespace object
 10            Buffer                    Handle binary data
 
-14 - 
+14 - Buffer
+## Buffer is a built-in feature in Node.js used to handle binary data.
+## Computers store data in binary format (bytes). Node.js uses Buffer to read, store and manipulate this binary data.
+
+## photo is converted into binary data, This data is transferred through the network, The receiver gets the data, The receiver's device reconstructs the photo.
+  
+15 - Streams
+## A Stream is a way to handle data piece by piece instead of loading the entire data into memory at once.
+
+## why use
+1 - They handle large files efficiently.
+2 - They save memory.
+3 - They improve performance for data processing.
+4 - They allow us to process data while it is still being received.
 
 
+## type of Streams
+1 - readeable stream 
+- used to read data 
+
+2 - writable stream 
+- used to write Data 
+
+3 - duplex stream 
+- used to read and write data 
+
+4 - trasnform stream 
+- used to read, modify and write data.
 
 
+16 - EventEmitter
+## EventEmitter is a built-in Node.js module used to create, handle and manage custom events.
+
+## EventEmitter allows one part of your application to send an event and another part to listen and respond to that event.
 
 
+17 - NPM and NPX
+17.1 - NPM
+## NPM stands for Node Package Manager.
+
+## It is a package manager used in Node.js to install, update, remove and manage JavaScript packages.
+
+## npm install express
+
+## package - A package is reusable code created by developers. 
+
+## package.json - package.json is an important file in a Node.js project, It stores project information and package dependencies.
+
+## How to Create package.json -> npm init
+
+
+17.2 - NPX
+## NPX stands for Node Package Execute.
+
+## It is a command-line tool that comes with modern NPM versions.
+
+## NPX allows us to execute package commands without installing the package globally.
+
+EXAMPLE - INSTALL - npx create-vite my-app
+
+SR.NO           NPM                             NPX 
+1               Node Package Manager            Node Package Execute
+2               Manages packages                Executes package commands
+3               Installs packages               Runs packages
+4               npm install express             npx create-vite my-app
+5               Used for package management     Used for command execution
+
+
+18 - package-lock.json
+## package-lock.json is a file automatically created by NPM when we install packages in a Node.js project.
+
+## It stores the exact versions of installed packages and their dependencies.
+
+
+19 - Node.js Version Management (NVM)
+## NVM stands for Node Version Manager.
+
+## It is a tool used to install, manage and switch between different Node.js versions on your computer.
+
+## NVM allows us to use multiple Node.js versions on the same computer.
+
+1 - CHECK NVM VERSION - nvm version
+2 - Check Available Node.js Versions - nvm list available
+3 - Check Installed Versions - nvm list
+4 - Switch Node.js Version - nvm use 22
+5 - Uninstall Node.js Version - nvm uninstall 18
 
 
 
