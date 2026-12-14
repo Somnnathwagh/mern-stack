@@ -434,7 +434,7 @@ root.render(element);
 -->
 
 18 - React Fragments
-## figments are used to group multiple elements without creating an extra html element in dom
+## Fragments are used to group multiple elements without creating an extra html element in dom
 
 19 - Components
 ## components are independant and reusable pieces of UI 
@@ -513,7 +513,6 @@ export default App;
              Child Component displays that name.
 
 <!-- 
-
 function Student(props) {
   return <h1>My name is {props.name}</h1>;
 }
@@ -1057,7 +1056,7 @@ SR.NO.      useMemo                                  useCallback
             dependencies change                      dependencies change
 5           EXAMPLE: Filtering products              EXAMPLE: Click handler
 
-
+ 
 ## 53 useEffect vs useLayoutEffect
 ## 53.1 - useeffect :- useEffect is a React Hook used to perform side effects in a functional component.
 ## EXAMPLE:- Fetching API data, Updating document title, Setting timers, Adding event listeners, Working with subscriptions.
@@ -1902,3 +1901,315 @@ network error - internet or connection problem
 
 105 - Environment Variables
 ## Environment Variables are configuration values used to manage application settings outside the source code.
+
+106 Controlled Components
+## A Controlled Component is a form element whose value is controlled by React state.
+
+## When a user types something in an input field, React stores that value in its state using useState().
+
+## EXAMPLE: Imagine a login form. When you type your username, React keeps track of every character you type.
+
+EXAMPLE
+<!--
+import React, { useState } from "react";
+function App() {
+  const [name, setName] = useState("");
+  return (
+    <div>
+      <h2>Controlled Component</h2>
+      <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+      <h3>Your Name: {name}</h3>
+    </div>
+  );
+}
+export default App;
+-->
+
+107 - Uncontrolled Components
+## An Uncontrolled Component is a form element where the input value is managed by the DOM (Document Object Model), not directly by React state.
+
+## React does not control every change in the input field. The browser manages the input value.
+
+## EXAMPLE -  Imagine a form where you enter your name and click Submit. React reads the value only when you click the Submit button.
+
+
+108 - Uncontrolled Components
+## An Uncontrolled Component is a form element where the input value is managed by the DOM (Document Object Model), not directly by React state.
+
+## React does not control every change in the input field. The browser manages the input value.
+
+## We use useRef() to access the input value when needed.
+
+## Example: Imagine a form where you enter your name and click Submit. React reads the value only when you click the Submit button.
+
+109 - Handling Input Fields
+## Handling Input Fields means taking input from users and managing that input in a React application.
+
+## When a user types something in an input field, React can capture that value, store it, update it and use it whenever needed.
+
+## EXAMPLE:
+1 - Imagine a registration form:
+2 - User enters Name.
+3 - User enters Email.
+4 - User enters Password.
+5 - User clicks Submit.
+6 - React collects all the entered information.
+
+
+110 - Handling Multiple Inputs
+## Handling Multiple Inputs means managing multiple form fields in a React application using state.
+
+## When a user enters information into multiple fields like Name, Email, Password and Mobile Number, React collects and manages all these values.
+
+## EXAMPLE: Imagine a Student Registration Form: Student Name, Email, Mobile Number, Course
+
+111 - Form Submission
+## Form Submission means collecting the information entered by a user and submitting it for processing.
+
+## When a user fills out a form and clicks the Submit button, React collects all the input values and performs an action.
+
+EXAMPLE:- Imagine a Student Registration Form.
+1 - User enters Name.
+2 - User enters Email.
+3 - User enters Mobile Number.
+4 - User clicks Submit.
+
+## React collects all the information. React can display the data or send it to a backend API.
+
+## IMP CONCEPT 
+SR. NO.     Concept                       Purpose
+1 -         useState()                    Stores form data
+2 -         onChange                      Handles input changes
+3 -         onSubmit                      Handles form submission
+4 -         e.preventDefault()            Prevents page reload
+5 -         handleSubmit()                Processes submitted data
+
+112 - Event Handling
+## Event Handling means responding to user actions in a React application.
+
+## When a user clicks a button, types something, moves the mouse or submits a form, React performs an action using an event handler.
+
+## EXAMPLE
+1 - Clicking a button -> Show a message.
+2 - Typing in an input -> Update the input value.
+3 - Submitting a form -> Submit user information.
+4 - Clicking Delete -> Delete an item.
+5 - Moving the mouse -> Change an element's appearance.
+
+
+##  SR. NO.       Event           Meaning
+    1             onClick         When user clicks
+    2             onChange        When input value changes
+    3             onSubmit        When form is submitted
+    4             onMouseOver     When mouse moves over an element
+    5             onMouseOut      When mouse leaves an element
+    6             onKeyDown       When user presses a keyboard key
+    7             onFocus         When input gets focus
+    8             onBlur          When input loses focus
+
+
+113 - onChange
+## onChange is an event handler in React that runs whenever the value of an input element changes.
+
+## When a user types something in an input field, selects an option or changes a checkbox, React detects that change using onChange.
+
+EXAMPLE
+1 - Typing your name in a textbox.
+2 - Entering your email address.
+3 - Selecting your city from a dropdown.
+4 - Checking a checkbox.
+5 - Selecting a different option.
+
+114 - onSubmit
+## onSubmit is an event handler that runs when a user submits a form.
+
+## When a user fills out a form and clicks the Submit button, React detects the submission using onSubmit and executes a function.
+
+Real-life examples:
+1 - Submitting a Login Form.
+2 - Registering a new user.
+3 - Submitting a Contact Form.
+4 - Searching for a product.
+
+115 - Form Validation
+## From Pitch to Profit: Selling Veeam Intelligent ResOps for Microsoft 365
+
+## EXAMPLE:
+1 - Name should not be empty.
+2 - Email should be valid.
+3 - Password should contain at least 6 characters.
+4 - Confirm password should match the password.
+5 - Mobile number should contain 10 digits.
+
+<!--
+import React, { useState } from "react";
+function App() 
+{
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [errors, setErrors] = useState({});
+  const handleSubmit = (e) => 
+  {
+    e.preventDefault();
+    let newErrors = {};
+    // Name validation
+    if (name.trim() === "") 
+    {
+      newErrors.name = "Name is required";
+    }
+    
+    // Email validation
+    if (email.trim() === "") 
+    {
+      newErrors.email = "Email is required";
+    } 
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) 
+    {
+      newErrors.email = "Enter a valid email";
+    }
+
+    // Password validation
+    if (password.length < 6) 
+    {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+    // Confirm password validation
+    if (confirmPassword !== password) 
+    {
+      newErrors.confirmPassword = "Passwords do not match";
+    }
+
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length === 0) 
+    {
+      alert("Registration Successful!");
+    }
+  };
+  return (
+    <div>
+      <h2>Registration Form</h2>
+      <form onSubmit={handleSubmit}>
+        <input type="text" placeholder="Enter Name" value={name} onChange={(e) => setName(e.target.value)} />
+        <p>{errors.name}</p>
+        <input type="text" placeholder="Enter Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <p>{errors.email}</p>
+        <input type="password" placeholder="Enter Password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <p>{errors.password}</p>
+        <input type="password" placeholder="Confirm Password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value) } />
+        <p>{errors.confirmPassword}</p>
+        <button type="submit"> Register </button>
+      </form>
+    </div>
+  );
+}
+export default App;
+-->
+
+116 - React Hook Form
+## React Hook Form is a library used to manage forms and form validation in React.js.
+
+## It makes form handling easy. We can validate inputs, show error messages and submit forms with less code.
+
+## Without React Hook Form:
+1 - We manually create useState.
+2 - We manually manage input values.
+3 - We manually check validation.
+4 - We manually manage errors.
+
+
+
+## With React Hook Form:
+1 - Less code.
+2 - Easy validation.
+3 - Easy error handling.
+4 - Better form performance.
+ 
+## INSTALL 
+npm install react-hook-form
+
+Formik (Basic)
+## Formik is a React library used to manage forms.
+
+## It helps us:
+1 - Manage input values.
+2 - Validate form fields.
+3 - Display error messages.
+4 - Handle form submission.
+5 - Reset form values.
+
+
+## INSTALL
+npm install formik
+
+
+<!--
+import React from "react";
+import { useFormik } from "formik";
+function App() 
+{
+
+  const formik = useFormik(
+  {
+    initialValues: 
+    {
+      name: "",
+      email: ""
+    },
+    onSubmit: (values) => 
+    {
+      console.log(values);
+      alert("Form Submitted Successfully!");
+    }
+  });
+
+  return (
+    <div>
+      <h2>Registration Form</h2>
+      <form onSubmit={formik.handleSubmit}>
+        <input type="text" name="name" placeholder="Enter Name" onChange={formik.handleChange} value={formik.values.name} />
+        <br /><br />
+        <input type="email" name="email" placeholder="Enter Email" onChange={formik.handleChange} value={formik.values.email} />
+        <br /><br />
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  );
+}
+export default App;
+-->
+
+
+117 - Yup / Zod (Basic)
+117.1 -  What is Yup?
+## Yup is a JavaScript schema validation library.
+
+## In simple words, we define rules for our form fields, and Yup checks whether the entered values follow those rules.
+
+EXAMPLE:
+1 - Name is required.
+2 - Email must be valid.
+3 - Password must contain at least 6 characters.
+4 - Age must be greater than 18.
+
+## INSTALL - npm install yup
+
+
+117.2 What is Zod?
+## Zod is also a JavaScript schema validation library.
+
+## It checks whether data matches the rules we define.
+
+## Zod is especially useful in TypeScript projects because it provides strong type inference.
+
+SR. NO.       Yup                                     Zod
+1             Schema validation library               Schema validation library
+2             Popular with Formik                     Popular with React Hook Form
+3             Supports JavaScript and TypeScript      Strong TypeScript support
+4             Uses .required()                        Uses .min() and other schema methods
+5             Uses .email()                           Uses .email()
+
+
+## INSTALL -  npm install zod
+
