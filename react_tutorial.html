@@ -1,4 +1,41 @@
-<!--/////////////////////////////////////////////1 . React.js Fundamentals //////////////////////////-->
+<!--/////////////////////////////////////////////1 . React.js 
+1 - HIMS 
+Key Responsibilities:
+Developed and implemented 10+ modules in the HIMSS application.
+Developed OPD, IPD, Treatment Management, Blood Report, and Urine Report modules.
+Implemented Appointment Booking with automated email notifications to respective doctors.
+Developed Billing Management and implemented email functionality to send bill copies to patients.
+Generated Daily, Weekly, Monthly, and Yearly reports.
+Developed Total Hospital Revenue reports to track overall hospital income.
+Worked on database management, module integration, bug fixing, testing, and application maintenance.
+Collaborated with team members to understand requirements and deliver project functionalities.
+
+
+
+Advanced Key Responsibilities:
+
+Developed reusable components and optimized code to improve application performance.
+Implemented Role-Based Access Control (RBAC) for different hospital users.
+Integrated REST APIs for seamless communication between application modules.
+Implemented form validation and error handling to maintain data accuracy.
+Used SQL queries, joins, stored procedures, and database operations for efficient data management.
+Implemented search, filtering, sorting, and pagination functionalities.
+Generated dynamic PDF reports and downloadable billing documents.
+Implemented automated email notifications for doctor appointments and billing documents.
+Integrated email functionality to send appointment confirmations to doctors and bill copies to patients.
+Developed dashboard functionality to display hospital statistics and revenue summaries.
+Maintained data consistency across different hospital modules.
+Performed debugging, troubleshooting, and application performance optimization.
+
+Integrated an AI-powered chatbot to assist hospital staff with hospital-related queries.
+Implemented RAG-based document retrieval to provide context-aware responses using hospital knowledge base documents.
+Developed an AI-powered revenue analysis assistant to generate financial summaries.
+Integrated AI-based appointment assistance to simplify appointment scheduling.
+Implemented AI-powered medical report summarization to assist doctors in reviewing laboratory reports.
+Automated email drafting and notification workflows using AI integration.
+
+
+Fundamentals //////////////////////////-->
 1 - what is react js 
 ## react.js is a javascript library used to build fast, interactive, user friendly web applications.
 ## its developed and maintained by meta (facebook)
@@ -13,6 +50,7 @@
 ## 5 - JSX: JSX allows us to write HTML-like code inside JavaScript.
 ## 6 - Fast Performance: React efficiently updates the user interface when data changes.
 
+
 3 - Advantages of React
 ## Easy to learn and use.
 ## Reusable components.
@@ -21,10 +59,12 @@
 ## Easy to maintain code.
 ## Useful for building modern web applications.
 
+
 4 - React vs Angular
 REACT -  React is a JavaScript library developed by Meta (Facebook). It is used to build fast and interactive user interfaces.
 
 ANGULAR - Angular is a JavaScript-based frontend framework developed and maintained by Google. It is used to build dynamic and large-scale web applications.
+
 
 Difference Between React and Angular
 SR.NO.   React.js                                       Angular
@@ -165,7 +205,8 @@ my-react-app/
 ├── package-lock.json
 └── vite.config.js
 
-** node_modules - the node_modules folder contains all the installed packages and dependencies requried by our project
+
+** node_modules - the node_modules folder contains all the installed packages and dependencies requried by our project. 
 EXAMPLE - react, react dom, vite, other installed libraries
 ** public - the public folder stores static files that can be accessed directly by the bowser.
 EXAMPLE - images, icons, favicon, other static files
@@ -238,6 +279,7 @@ EXAMPLE
 </html>
 -->
 ** package.json - its a store project information, dependencies, and script 
+
 EXAMPLE
 <!--
 {
@@ -253,7 +295,7 @@ EXAMPLE
   }
 }
 -->
-** vite.config.js - it contains configrations settings for the vite development and build process
+** vite.config.js - it contains configrations settings for the vite development and build process.
 EXAMPLE
 <!--
 import { defineConfig } from 'vite';
@@ -275,6 +317,7 @@ function App() {
   );
 }
 
+
 correct 
 function App() {
   return (
@@ -285,7 +328,6 @@ function App() {
   );
 }
 export default App;
-
 -->
 ## Rule 2: Always Close HTML Tags
 
@@ -336,7 +378,6 @@ function App() {
     </h1>
   );
 }
-
 export default App;
 -->
 ## Rule 7: Use htmlFor Instead of for
@@ -389,6 +430,7 @@ export default App;
 5 - To display object properties.
 6 - To implement conditional rendering.
 7 - To display dynamic lists.
+
 
 ** types - 
 1 - Variable Expression - <h1>Name: {name}</h1>
@@ -530,8 +572,6 @@ export default App;-->
 23 - Passing Props
 ## passing props means sending data from a parent component to a child component
 ## we use props to share data between components
-
-
 <!--
 function Student(props) {
   return (
@@ -541,7 +581,6 @@ function Student(props) {
     </div>
   );
 }
-
 function App() {
   return (
     <div>
@@ -556,8 +595,6 @@ export default App;
 24 - Props Destructuring
 ## props distructing is a way to directly get values from props without writing .props again and again
 ## it makes our code shorter and easier to read.
-
-
 <!-- 
 function Student({ name, age }) {
   return (
@@ -567,11 +604,9 @@ function Student({ name, age }) {
     </div>
   );
 }
-
 function App() {
   return <Student name="Rahul" age={22} />;
 }
-
 export default App;
 -->
 
@@ -581,7 +616,6 @@ export default App;
 function Student({ name = "Guest" }) {
   return <h1>Welcome, {name}</h1>;
 }
-
 function App() {
   return (
     <div>
@@ -590,7 +624,6 @@ function App() {
     </div>
   );
 }
-
 export default App;
 -->
 
@@ -2212,4 +2245,128 @@ SR. NO.       Yup                                     Zod
 
 
 ## INSTALL -  npm install zod
+
+   
+
+118 - Component Lifecycle
+## Component Lifecycle means different stages through which a React component goes during its life, such as Mounting, Updating, and Unmounting.
+
+
+119 - Mounting
+## Mounting means when a component is created and displayed on the screen for the first time.
+
+
+120 - Updating 
+## Updating happens when a component's state or props change.
+
+121 - Unmounting
+## Unmounting happens when a component is removed from the screen.
+
+122 - Lifecycle Methods 
+## Lifecycle methods are special methods in React Class Components.
+
+## They help us perform specific tasks at different stages of a component's life.
+
+TYPE 1 :- Mounting Methods
+==> 1.1 - constructor - 
+## The constructor is used to initialize the component's state and bind event handler methods.
+==> 1.2 - static getDerivedStateFromProps()
+## This method updates the component's state based on changes in props.
+==> 1.3 - render()
+## The render method returns JSX that React displays on the screen.
+==> 1.4 - componentDidMount()
+## This method runs after the component is added to the DOM.
+
+
+
+TYPE 2 :- Updating Methods
+==> 2.1 - static getDerivedStateFromProps()
+## This method updates the component's state based on changes in props.
+==> 2.2 - shouldComponentUpdate()
+This method decides whether a component should re-render or not.
+==> 2.3 - render()
+## It returns the updated JSX when React renders the component again.
+==> 2.4 - getSnapshotBeforeUpdate()
+## This method captures some information from the DOM before React updates it.
+==> 2.5 - componentDidUpdate()
+## This method runs after a component is updated.
+
+
+
+TYPE 3 :- Unmounting Methods
+
+==> 3.1 - componentWillUnmount()
+## This method runs just before a component is removed from the DOM.
+
+
+123 - useEffect Lifecycle
+## useEffect() is a React Hook used to handle side effects in functional components.
+
+## Why do we use useEffect()
+1 - Calling APIs.
+2 - Fetching data from servers.
+3 - Setting timers.
+4 - Adding event listeners.
+5 - Updating document title.
+6 - Performing cleanup operations.
+
+
+
+
+124 - What is Git?
+## Git is a tool that tracks changes in your code. It helps you save your work and return to an older version whenever needed.
+
+
+125 - Git vs GitHub
+## SR.NO.     Git                                 GitHub              
+    1         Software/tool.                      Online platform.
+    2         Tracks code changes.                Stores Git repositories.
+    3         Works locally on your computer.     Helps developers collaborate.
+    4         Saves project history.              Makes code sharing easy.
+
+ 
+126 - git init
+## Create a new Git repository.
+## Command - git init
+
+127 - git clone
+## Copy an existing GitHub repository to your computer.
+## EXAMPLE - Repository URL:- https://github.com/user/project.git
+## Command - git clone https://github.com/user/project.git
+
+128 - git add 
+## Add your changed files to the Staging Area.
+
+129 - git commit
+## Save your staged changes in Git history.
+## EXAMPLE - git commit -m "Added login page"
+
+
+130 - git push
+## Upload your local commits to GitHub.
+##  Command - git push origin main
+
+
+## 131 - git pull
+## Get the latest changes from GitHub and integrate them into your current branch.
+## Command - git pull origin main
+
+
+
+
+
+
+
+<!-- 124 - Semantic HTML
+## Semantic HTML means using HTML tags that clearly describe the meaning and purpose of their content.
+
+## SR.NO.         HTML Tag          Purpose
+    1             <section>         Groups related content
+    2             <aside>           Displays related or side content
+    3             <figure>          Groups an image or illustration
+    4             <figcaption>      Provides a caption for a figure
+    5             <time>            Represents a date or time
+    6             <details>         Creates expandable content
+    7             <summary>         Provides a heading for details  
+    8             <mark>            Highlights text -->
 
