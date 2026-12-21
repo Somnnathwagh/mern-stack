@@ -57,7 +57,7 @@ let result = agee > 18 ? "adult" : "student";
  }
 
 
- if(agee >=17)
+if(agee >=18)
 {
     console.log("you can drive");
 }
@@ -291,17 +291,19 @@ let shift_fruit=["a","b","c","d","e","f","g"];
 shift_fruit.shift();
 console.log(shift_fruit); // [ 'b', 'c', 'd', 'e', 'f', 'g' ]
 
-//map()
-// Create a new array by performing an operation on every element.
-let map_array = [45,52,54,62,21];
-let result_map_array=map_array.map(num=> num*2);
-console.log(result_map_array);
 
-// filter()
-// create a new array contaning elements that satisfy a condition.
-let filter_array=[10,12,14,16,18,20]
-let result_filter_array=filter_array.filter(num=>num > 14);
-console.log(result_filter_array);
+ 
+// //5 map()
+// // Create a new array by performing an operation on every element.
+// let map_array = [45,52,54,62,21];
+// let result_map_array=map_array.map(num=> num*2);
+// console.log(result_map_array);
+
+// // 6 filter()
+// // create a new array contaning elements that satisfy a condition.
+// let filter_array=[10,12,14,16,18,20]
+// let result_filter_array=filter_array.filter(num=>num > 14);
+// console.log(result_filter_array);
 
 
 

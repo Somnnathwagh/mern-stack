@@ -299,8 +299,1091 @@ SR.NO           NPM                             NPX
 
 
 
+20 - fs (File System)
+##  fs stands for file system
+## fs module is used to create, read, write, update and delete files 
+
+## imp file methods 
+METHOD              MEANING
+writeFile()         Create and write a file 
+readFile()          Read a File
+appendFile()        add new data 
+rename()            Change file name 
+unlink()            Delete a file 
 
 
+## 20.1 - writeFile()
+-- its used to create file and write data into it 
+<!-- 
+const fs = require('fs');
+fs.writeFile('demo.txt', 'Hello World', (err) => {
+    if (err) {
+        console.log(err);
+    } else {
+        console.log('File created successfully');
+    }
+});
+
+
+// OUTPUT - File created successfully
+-->
+
+## 20.2 - readFile()
+-- this method is used to read data from a file.
+<!--
+const fs =require('fs');
+fs.readFile('demo.txt', 'utf8', (err, data) => {
+if (err)
+{
+    console.log(err);
+}
+else
+{
+    console.log(data);
+}
+})
+
+// OUTPUT - hello world
+-->
+
+## 20.3 appendFile() 
+-- its used to add new data to an existing file.
+<!--
+const fs =require('fs');
+fs.appendFile('demo.txt', 'jdjhjhsdh ccccccccc', (err) => {
+if (err)
+{
+    console.log(err);
+}
+else
+{
+    console.log("data added");
+}
+})
+-->
+
+## 20.4 rename()
+-- its used to change the name of file 
+<!-- 
+const fs = require('fs');
+fs.rename('demo.txt', 'test.txt', (err) => {
+    if (err) {
+        console.log(err);
+    } else {
+        console.log('File renamed');
+    }
+});
+-->
+
+## 20.5 unlink()
+-- its used to delete a file.
+<!-- 
+const fs = require('fs');
+fs.unlink ('text.txt', (err) => 
+{
+    if(err)
+    {
+        console.log(err);
+    }
+    else
+    {
+        console.log("file is delete"); 
+    }
+}) 
+-->
+
+
+21 - path
+## path module is built-in module in node.js 
+## its used to work with file and folder paths 
+
+## 21.1 - basename()
+- its used to get the file name from a path 
+
+<!-- 
+const path = require('path');
+const result = path.basename('/react_js/React-js-question/demo.txt');
+console.log(result);
+
+OUTPUT - demo.txt
+ -->
+
+## 21.2 - dirname()
+-- its used to get folde rname from a path 
+
+<!-- 
+const path = require('path');
+const result = path.dirname('/react_js/React-js-question/demo.txt');
+console.log(result);
+
+OUTPUT - /react_js/React-js-question
+-->
+
+
+## 21.3 - extname()
+-- its used to get file extension 
+
+<!-- 
+const path = require('path');
+const result = path.extname('/react_js/React-js-question/demo.js');
+console.log(result);
+
+OUTPUT - .js
+-->
+
+## 21.4 - join()
+-- its used to join two or more paths 
+
+<!-- 
+const path = require('path');
+const result = path.join('react_js', 'React-js-question','demo.js' );
+console.log(result);   
+-->
+
+## 21.5 - resolve()
+-- its used to create a absolute path
+
+<!-- 
+const path = require('path');
+const result = path.resolve('demo.js');
+console.log(result);  
+
+OUTPUT - D:\Somnath\react_js\React-js-question\demo.js
+-->
+
+## 21.6 parse()
+-- its used to get information about a file path 
+
+<!-- 
+const path = require('path');
+const result = path.parse('/react_js/React-js-question/demo.js');
+console.log(result);
+  
+OUTPUT - {
+  root: '/',
+  dir: '/react_js/React-js-question',
+  base: 'demo.js',
+  ext: '.js',
+  name: 'demo'
+}
+-->
+
+
+
+22 - http
+## its used to create a web server and handle client requests and responses 
+
+Method                  Simple meaning
+createServer()          Creates a server
+listen()                Starts the server
+writeHead()             Sets response status and headers
+write()                 Sends response data
+end()                   Ends the response
+
+<!-- 
+const http = require('http');
+// Create server
+const server = http.createServer((req, res) => {
+    res.writeHead(200, {
+        'Content-Type': 'text/plain'
+    });
+
+    res.write('Hello Student!');
+    res.write(' Welcome to Node.js');
+
+    res.end();
+
+});
+// Start server
+server.listen(3000, () => {
+    console.log('Server started at port 3000');
+});
+-->
+
+
+23 - https 
+## HTTPS stands for HyperText Transfer Protocol Secure. 
+## It is a built-in module in Node.js. It is used to create secure web servers and communicate securely between clients and servers. 
+## It uses TLS encryption to protect data.
+
+
+<!--
+const https = require('https');
+const fs = require('fs');
+// Read private key and certificate
+const options = {
+    key: fs.readFileSync('private-key.pem'),
+    cert: fs.readFileSync('certificate.pem')
+};
+// Create HTTPS server
+const server = https.createServer(options, (req, res) => {
+    // Set response headers
+    res.writeHead(200, {
+        'Content-Type': 'text/plain'
+    });
+    // GET request
+    if (req.method === 'GET' && req.url === '/') {
+        res.write('Welcome to HTTPS Server!');
+        res.end();
+    }
+    // POST request
+    else if (req.method === 'POST' && req.url === '/student') {
+        let body = '';
+        req.on('data', (chunk) => {
+            body += chunk;
+        });
+        req.on('end', () => {
+            res.end('Student Data Received: ' + body);
+        });
+    }
+    // Other requests
+    else {
+        res.writeHead(404);
+        res.end('Page Not Found');
+    }
+});
+// Start HTTPS server
+server.listen(3000, () => {
+    console.log('HTTPS Server running on port 3000');
+});
+
+-->
+
+
+## 24 - os
+-- its used to get information about the computer operating system 
+
+## METHODS 
+24.1 - platform()
+-- its used to get the operating system platform 
+
+24.2 - hostname()
+-- get the computer name 
+
+24.3 - type()
+-- get operating system name 
+
+24.4 - arch()
+-- get CPU architecture 
+
+24.5 - totalmem()
+-- get total memory of the computer in bytes 
+
+24.6 - freemem()
+-- get the free memory of the computer in bytes 
+
+24.7 - uptime()
+-- get the time the computer has been running in seconds.
+
+24.8 - userInfo()
+-- get user information about the current user.
+
+24.9 - cpus()
+-- get information about the computer's CPU.
+
+24.10 - homedir()
+-- get the current user's home directory.
+
+24.11 - tmpdir()
+-- get the temporary folder path.
+
+
+<!--
+const os = require('os');
+// Operating System Information
+console.log('OS Type:', os.type());
+console.log('Platform:', os.platform());
+console.log('Architecture:', os.arch());
+console.log('Hostname:', os.hostname());
+console.log('OS Release:', os.release());
+// Memory Information
+console.log('Total Memory:', os.totalmem());
+console.log('Free Memory:', os.freemem());
+// System Information
+console.log('System Uptime:', os.uptime());
+console.log('CPU Information:', os.cpus());
+// User Information
+console.log('User Information:', os.userInfo());
+console.log('Home Directory:', os.homedir());
+console.log('Temporary Directory:', os.tmpdir());
+-->
+
+
+25 - events
+## It is used to create, handle and manage events in a program.
+
+- 25.1 - on()
+-- used to listen to an event.
+
+- 25.2 - emit()
+-- used to trigger an event.
+
+25.3 - once()
+-- used to run an event only one time.
+
+25.4 - removeListener()
+-- used to remove an event listener.
+
+25.5 - removeAllListeners()
+-- used to remove all listeners of an event.
+
+25.6 - listenerCount()
+-- used to count the number of listeners for an event.
+
+25.7 - listeners()
+-- used to get the list of functions registered for an event.
+
+25-8 - eventNames()
+-- used to get the names of all events that have listeners.
+
+25.9 - prependListener()
+-- method adds a listener at the beginning of the listener list.
+
+25.10 - off()
+-- used to remove an event listener.
+
+<!--
+const EventEmitter = require('events');
+
+// Create event object
+const event = new EventEmitter();
+
+// Create listener function
+function welcome() {
+    console.log('Welcome Student!');
+}
+
+// 1. on() - Listen to event
+event.on('hello', welcome);
+
+// Another listener
+event.on('hello', () => {
+    console.log('Learn Node.js!');
+});
+
+// 2. emit() - Trigger event
+console.log('--- Emit Event ---');
+event.emit('hello');
+
+// 3. once() - Run only one time
+event.once('login', () => {
+    console.log('User Logged In!');
+});
+
+console.log('--- Once Event ---');
+event.emit('login');
+event.emit('login');
+
+// 4. listenerCount() - Count listeners
+console.log('--- Listener Count ---');
+console.log(event.listenerCount('hello'));
+
+// 5. eventNames() - Get event names
+console.log('--- Event Names ---');
+console.log(event.eventNames());
+
+// 6. listeners() - Get listener functions
+console.log('--- Listeners ---');
+console.log(event.listeners('hello'));
+
+// 7. removeListener() - Remove one listener
+event.removeListener('hello', welcome);
+
+console.log('--- After Removing One Listener ---');
+event.emit('hello');
+
+// 8. removeAllListeners() - Remove all listeners
+event.removeAllListeners('hello');
+
+console.log('--- After Removing All Listeners ---');
+console.log(event.listenerCount('hello'));
+
+
+-->
+
+
+26 - crypto
+## It is used to secure data using encryption, decryption, hashing and other security techniques.
+
+## USE - 
+1 - Generate a hash of a password.
+2 - Encrypt secret data.
+3 - Decrypt encrypted data.
+4 - Generate random numbers.
+5 - Create secure random values.
+6 - Verify data using HMAC.
+
+26.1 - createHash()
+-- used to create a hash of data.
+
+26.2 - createHmac()
+-- used to create a message authentication code using a secret key.
+
+26.3 - randomBytes() 
+-- sed to generate cryptographically secure random bytes.
+
+26.4 - randomInt()
+-- used to generate a random integer.
+
+26.5 - randomUUID()
+-- used to generate a unique random ID.
+
+26.6 - scrypt()
+-- used to create a secure key from a password.
+
+26.7 - pbkdf2()
+-- used to generate a secure key from a password.
+
+26.8 - createCipheriv()
+-- used to encrypt data.
+
+26.9 - createDecipheriv()
+-- used to decrypt encrypted data.
+
+<!--
+const crypto = require('crypto');
+// 1. Create Hash
+const hash = crypto.createHash('sha256');
+hash.update('Hello Student');
+console.log('Hash:', hash.digest('hex'));
+
+// 2. Generate Random Bytes
+const random = crypto.randomBytes(16);
+console.log('Random Bytes:', random.toString('hex'));
+
+// 3. Generate Random Integer
+console.log('Random Number:', crypto.randomInt(1, 101));
+
+// 4. Generate UUID
+console.log('UUID:', crypto.randomUUID());
+
+// 5. Create HMAC
+const hmac = crypto.createHmac('sha256', 'secret-key');
+hmac.update('Hello Student');
+console.log('HMAC:', hmac.digest('hex'));
+
+// 6. Encryption
+const key = crypto.randomBytes(32);
+const iv = crypto.randomBytes(12);
+const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+
+let encrypted = cipher.update(
+    'Welcome to Node.js',
+    'utf8',
+    'hex'
+);
+
+encrypted += cipher.final('hex');
+const authTag = cipher.getAuthTag();
+console.log('Encrypted:', encrypted);
+
+// 7. Decryption
+const decipher = crypto.createDecipheriv(
+    'aes-256-gcm',
+    key,
+    iv
+);
+
+decipher.setAuthTag(authTag);
+
+let decrypted = decipher.update(
+    encrypted,
+    'hex',
+    'utf8'
+);
+
+decrypted += decipher.final('utf8');
+
+console.log('Decrypted:', decrypted);
+
+
+-->
+
+27 - stream
+## its a way to read or write data in small piece (chunks) instead of loading the entire data at once 
+
+## types :- 
+1 - readeable stream 
+-- used to read data, Example - reading a file 
+
+2 - writable stream 
+-- used to write data, Example - write data into a file 
+
+3 - duplex stream 
+-- used to read and write data, network socket 
+
+
+28 - buffer
+## Buffer is a temporary memory space used to store binary data.
+
+
+29 -  util
+## The util module is a built-in Node.js module that provides helper functions for common programming tasks.
+
+## METHOD - 
+29.1 - util.format()
+-- It formats a string using placeholders.
+
+<!-- EXAMPLE 
+const util = require('util');
+const name = "Rahul";
+const age = 25;
+const result = util.format(
+    "My name is %s and my age is %d",
+    name,
+    age
+);
+console.log(result);
+-->
+
+29.2 - util.promisify()
+-- It converts a callback-based function into a Promise-based function.
+
+<!-- EXAMPLE
+const util = require('util');
+const fs = require('fs');
+const readFile = util.promisify(fs.readFile);
+readFile('demo.txt', 'utf8')
+    .then((data) => {
+        console.log(data);
+    })
+    .catch((error) => {
+        console.log(error);
+    }); 
+-->
+
+29.3 - util.inspect()
+-- It converts an object into a readable string representation.
+
+<!-- EXAMPLE
+    const util = require('util');
+    const user = {
+    name: "Rahul",
+    age: 25,
+    city: "Pune"
+};
+console.log(util.inspect(user));
+-->
+
+29.4 - util.callbackify()
+-- It converts a Promise-based function into a callback-based function.
+
+<!-- EXAMPLE
+const util = require('util');
+async function getData() {
+    return "Hello Node.js";
+}
+const callbackFunction = util.callbackify(getData);
+callbackFunction((error, result) => {
+    if (error) {
+        console.log(error);
+    } else {
+        console.log(result);
+    }
+}); 
+-->
+
+
+30 - url
+## URL stands for Uniform Resource Locator.
+## A URL is the address of a resource on the internet.
+
+31 - querystring
+## A query string is the part of a URL that contains data in key-value pairs.
+
+## METHOD - 
+31.1 - querystring.parse()
+-- It converts a query string into a JavaScript object.
+
+<!--
+EXAMPLE
+const querystring = require('querystring');
+const data = 'name=somnath&age=25&city=pune';
+const result = querystring.parse(data);
+
+console.log(result);
+
+output - 
+{ name: 'somnath', age: '25', city: 'pune' }
+ -->
+
+31.2 - querystring.stringify()
+-- It converts a JavaScript object into a query string.
+
+
+<!-- 
+EXAMPLE
+
+const querystring = require('querystring');
+const user ={
+    name:'somnath wagh',
+    age : 27,
+    city:'pune'
+}
+const result = querystring.stringify(user);
+console.log(result);
+
+OUTPUT : -
+name=somnath%20wagh&age=27&city=pune
+-->
+
+31.3 - querystring.escape()
+-- It converts special characters into URL-safe encoded characters.
+
+<!-- 
+EXAMPLE 
+const querystring = require('querystring');
+data = "hello my name is somnath";
+const result = querystring.escape(data);
+console.log(result);
+
+OUTPUT - 
+hello%20my%20name%20is%20somnath
+-->
+
+31.4 - querystring.unescape()
+-- it converts URL encoded character back into normal characters 
+
+<!-- 
+EXAMPLE
+const querystring = require('querystring');
+data = "hello%20my%20name%20is%20somnath";
+const result = querystring.unescape(data);
+console.log(result);
+
+OUTPUT
+hello my name is somnath
+-->
+
+
+32 - child_process
+## It allows to create and run other processes (programs) from a Node.js application.
+
+## IMP METHOD :- 
+1 - exec()
+2 - execFile()
+3 - spawn()
+4 - fork()
+
+
+33 - worker_threads 
+## Worker threads help perform CPU-intensive tasks in separate threads without blocking the main thread.
+
+
+## EXAMPLE
+1 - Performing large calculations.
+2 - Processing large amounts of data.
+3 - Image processing.
+4 - Generating reports.
+5 - Running complex mathematical operations.
+
+
+34 - cluster
+## It allows us to create multiple processes (workers) that can share the same server port.
+
+## EXAMPLE
+1 - Handle multiple HTTP requests.
+2 - Improve server performance.
+3 - Distribute requests between worker processes.
+4 - Build scalable backend applications.
+5 - Use multiple CPU cores.
+
+
+
+35 - What is Express.js?
+## Express.js is a fast, minimal, and flexible web framework for Node.js.
+
+## Express.js makes it easier to create a server, handle client requests, and send responses.
+
+## USE - 
+1 - Creating web servers.
+2 - Building REST APIs.
+3 - Handling HTTP requests (GET, POST, PUT, DELETE).
+4 - Managing routes.
+5 - Handling middleware.
+6 - Sending responses to clients.
+
+
+## INSTALL EXPRESS.JS 
+npm install express
+
+ 
+36 - Routing
+## Routing means deciding what response to send when a user visits a particular URL.
+
+
+URL             Purpose
+/               Home page
+/about          About page
+/products       Show all products
+/users          Show all users
+/contact        Contact page
+
+<!--
+EXAMPLE - 
+const http = require('http');
+const server = http.createServer((req, res) => 
+{
+    if (req.url === '/') 
+    {
+        res.end('Welcome to Home Page');
+    }
+    else if (req.url === '/about') {
+        res.end('Welcome to About Page');
+    }
+    else if (req.url === '/contact') {
+        res.end('Welcome to Contact Page');
+    }
+    else 
+    {
+        res.end('404 Page Not Found');
+    }
+});
+server.listen(3000, () => 
+{
+    console.log('Server running on port 3000');
+});
+-->
+
+
+37 - Route Parameters
+## Route Parameters are used to get dynamic values from a URL.
+
+
+## 
+localhost:3000/products/101
+localhost:3000/products/102
+localhost:3000/products/103
+
+
+<!-- 
+EXAMPLE -
+const express = require('express');
+const app = express();
+app.get('/products/:id', (req, res) => 
+{
+    const productId = req.params.id;
+    res.send(`Product ID is: ${productId}`);
+
+});
+app.listen(3000, () => 
+{
+    console.log('Server running on port 3000');
+});
+-->
+
+38 - Query Parameters
+## Query Parameters are used to pass additional information to a route through the URL.
+
+<!-- EXAMPLE -
+const express = require('express');
+const app = express();
+app.get('/products', (req, res) => {
+    const { category, price } = req.query;
+    res.send(`Category: ${category}, Price: ${price}`);
+});
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+-->
+
+39 - Request & Response
+## Request and Response are two important objects in Express.js that represent the incoming HTTP request and the outgoing HTTP response.
+
+<!-- 
+EXAMPLE -
+const express = require('express');
+const app = express();
+
+app.get('/products', (req, res) => {
+    const { category, price } = req.query;
+    res.send(`Category: ${category}, Price: ${price}`);
+});
+
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+-->
+
+40 - Middleware
+## Middleware is a function that runs between the request and response cycle.
+
+## Middleware can:
+1 - Check user authentication.
+2 - Verify user permissions.
+3 - Log request information.
+4 - Validate request data.
+5 - Handle errors.
+6 - Process request bodies.
+
+<!-- 
+EXAMPLE -
+const express = require('express');
+const app = express();
+// Middleware
+function myMiddleware(req, res, next) 
+{
+    console.log('Middleware is running');
+    next();
+}
+
+// Use middleware
+app.use(myMiddleware);
+// Route
+app.get('/', (req, res) => 
+{
+    res.send('Welcome to Home Page');
+});
+app.listen(3000, () => 
+{
+    console.log('Server running on port 3000');
+});
+-->
+
+
+41 - Custom Middleware
+## Custom Middleware is a middleware function created by developers to perform specific tasks in an Express.js application
+
+<!--
+EXAMPLE -
+const express = require('express');
+const app = express();
+// Custom Middleware
+function logger(req, res, next) {
+    console.log('Request received');
+    next();
+}
+// Register Middleware
+app.use(logger);
+// Home Route
+app.get('/', (req, res) => {
+    res.send('Welcome to Home Page');
+});
+// About Route
+app.get('/about', (req, res) => {
+    res.send('Welcome to About Page');
+});
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+-->
+
+42 - Application-level Middleware
+## Application-Level Middleware runs when a request comes to the Express application and matches the middleware's configured path and HTTP method.
+
+43 - Router-level Middleware
+## Router-Level Middleware is middleware that is attached to an Express Router instance instead of the entire Express application.
+
+<!-- 
+EXAMPLE -
+const express = require('express');
+const app = express();
+const userRouter = express.Router();
+// Router-Level Middleware
+userRouter.use((req, res, next) => 
+{
+    console.log('User Router Middleware');
+    next();
+});
+// User Routes
+userRouter.get('/profile', (req, res) => {
+    res.send('User Profile Page');
+});
+userRouter.get('/dashboard', (req, res) => {
+    res.send('User Dashboard Page');
+});
+// Mount Router
+app.use('/users', userRouter);
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+-->
+
+
+44 - Error Handling Middleware
+## Error Handling Middleware is used to handle errors in an Express.js application.
+
+For example:
+1 - Database connection fails.
+2 - User is not found.
+3 - Invalid login credentials.
+4 - Server error occurs.
+5 - API request fails.
+
+<!--
+EXAMPLE -
+const express = require('express');
+const app = express();
+// Normal Route
+app.get('/home', (req, res) => 
+{
+    res.send('Welcome to Home Page');
+});
+// Error Route
+app.get('/error', (req, res, next) => 
+{
+    const error = new Error('Something went wrong');
+    next(error);
+});
+// Error Handling Middleware
+app.use((err, req, res, next) => 
+{
+    res.status(500).json({
+        success: false,
+        message: err.message
+    });
+});
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+-->
+
+45 - Global Middleware
+## Global Middleware is middleware that is applied to all routes in an Express.js application.
+
+## why do use 
+1 - Logging requests.
+2 - Authenticating users.
+3 - Handling errors.
+4 - Validating request data.
+5 - Setting response headers.
+6 - Parsing JSON data.
+7 - Checking authentication.
+
+<!--
+EXAMPLE - 
+const express = require('express');
+const app = express();
+// Global Middleware
+app.use((req, res, next) => 
+{
+    console.log("Global Middleware Executed");
+    next();
+});
+app.get('/', (req, res) => 
+{
+    res.send("Home Page");
+});
+app.get('/about', (req, res) => 
+{
+    res.send("About Page");
+});
+app.listen(3000, () => 
+{
+    console.log("Server running on port 3000");
+});
+-->
+
+46 - Static Files
+## Static files are files that the server sends to the browser without generating their content dynamically for each request.
+
+-- OR 
+## Static files are files like images, CSS, JavaScript, and HTML that we store in our project and make available to the browser.
+
+## Example of Static Files: 
+1 - HTML files
+2 - CSS files
+3 - JavaScript files
+4 - Images (PNG, JPG, SVG)
+5 - PDF files
+6 - Fonts
+
+## We use static files to:
+1 - Display images on a website.
+2 - Apply CSS styling.
+3 - Load frontend JavaScript.
+4 - Provide downloadable files.
+5 - Serve HTML pages.
+
+## How to access Static Files?
+1 - HTML    -  localhost:3000/index.html
+2 - CSS     -  localhost:3000/style.css
+3 - Image   -  localhost:3000/logo.png
+
+
+47 - express.json()
+## read JSON data sent by the client and convert it into a JavaScript object.
+
+<!--
+EXAMPLE -
+const express = require('express');
+const app = express();
+// JSON Middleware
+app.use(express.json());
+// POST API
+app.post('/register', (req, res) => 
+{
+    console.log(req.body);
+    res.send("User Registered Successfully");
+});
+app.listen(3000, () => 
+{
+    console.log("Server running on port 3000");
+});
+-->
+
+http://localhost:3000/register
+{
+  "name": "Somnath",
+  "email": "somnath@gmail.com",
+  "age": 27
+}
+OUTPUT - 
+{
+  name: 'Somnath',
+  email: 'somnath@gmail.com',
+  age: 27
+}
+
+48 - express.urlencoded()
+## read from data sent by the client and convert it into a JavaScript object.
+
+
+49 - Request Lifecycle
+## Request Lifecycle means the complete journey of a request from the client (browser or frontend) to the server and back to the client.
+
+EXAMPLE -
+- Suppose a user opens a login page and enters their username and password.
+1 - Browser sends a request.
+2 - Server receives the request.
+3 - Middleware executes.
+4 - Route handles the request.
+5 - Server processes the data.
+6 - Server sends a response.
+7 - Browser displays the response.
+
+50 - Router
+## its used to manage diffrent routes (URLS) of an aplication. 
+
+<!--
+EXAMPLE -
+const express = require('express');
+const router = express.Router();
+// GET User
+router.get('/', (req, res) => 
+{
+    res.send('All Users');
+});
+// GET Single User
+router.get('/:id', (req, res) => 
+{
+    res.send('Single User');
+});
+// POST User
+router.post('/', (req, res) => 
+{
+    res.send('User Created');
+});
+module.exports = router;
+-->
+
+51 - MVC Architecture
+## MVC stands for Model-View-Controller. 
+## It is a software design pattern used to separate the application logic into three interconnected components.
+
+1 - Model handles Manages data and database operations
+2 - View is the Displays information to the user
+3 - Controller handles Handles request and response logic
 
 
 
