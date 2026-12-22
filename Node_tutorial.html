@@ -1386,6 +1386,390 @@ module.exports = router;
 3 - Controller handles Handles request and response logic
 
 
+5 - REST API Development
+
+53 - HTTP Methods (GET, POST, PUT, PATCH, DELETE)
+
+<!--
+EXAMPLE -
+const express = require('express');
+const app = express();
+app.use(express.json());
+// Sample Data
+let users = 
+[
+    {
+        id: 1,
+        name: 'Rahul',
+        age: 25,
+        city: 'Pune'
+    },
+    {
+        id: 2,
+        name: 'Amit',
+        age: 28,
+        city: 'Mumbai'
+    }
+];
+
+// 1. GET - Read Users
+app.get('/users', (req, res) => 
+{
+    res.status(200).json(users);
+});
+
+
+// 2. POST - Create User
+app.post('/users', (req, res) => 
+{
+    const newUser = 
+    {
+        id: Date.now(),
+        name: req.body.name,
+        age: req.body.age,
+        city: req.body.city
+    };
+    users.push(newUser);
+    res.status(201).json(newUser);
+});
+
+// 3. PUT - Complete Update
+app.put('/users/:id', (req, res) => 
+{
+    const user = users.find(
+        u => u.id === Number(req.params.id)
+    );
+    if (!user) 
+    {
+        return res.status(404).json({
+            message: 'User not found'
+        });
+    }
+    user.name = req.body.name;
+    user.age = req.body.age;
+    user.city = req.body.city;
+    res.json(user);
+});
+
+// 4. PATCH - Partial Update
+app.patch('/users/:id', (req, res) => 
+{
+    const user = users.find(
+        u => u.id === Number(req.params.id)
+    );
+    if (!user) {
+        return res.status(404).json({
+            message: 'User not found'
+        });
+    }
+    Object.assign(user, req.body);
+    res.json(user);
+});
+
+// 5. DELETE - Delete User
+app.delete('/users/:id', (req, res) => 
+{
+    const userId = Number(req.params.id);
+    const exists = users.some(
+        u => u.id === userId
+    );
+    if (!exists) {
+        return res.status(404).json({
+            message: 'User not found'
+        });
+    }
+    users = users.filter(
+        u => u.id !== userId
+    );
+    res.status(200).json({
+        message: 'User deleted successfully'
+    });
+});
+
+// Start Server
+app.listen(3000, () => 
+{
+    console.log('Server running on port 3000');
+});
+const express = require('express');
+const app = express();
+app.use(express.json());
+// Sample Data
+let users = 
+[
+    {
+        id: 1,
+        name: 'Rahul',
+        age: 25,
+        city: 'Pune'
+    },
+    {
+        id: 2,
+        name: 'Amit',
+        age: 28,
+        city: 'Mumbai'
+    }
+];
+// 1. GET - Read Users
+app.get('/users', (req, res) => 
+{
+    res.status(200).json(users);
+});
+
+// 2. POST - Create User
+app.post('/users', (req, res) => 
+{
+    const newUser = 
+    {
+        id: Date.now(),
+        name: req.body.name,
+        age: req.body.age,
+        city: req.body.city
+    };
+    users.push(newUser);
+    res.status(201).json(newUser);
+});
+
+// 3. PUT - Complete Update
+app.put('/users/:id', (req, res) => 
+{
+    const user = users.find(
+        u => u.id === Number(req.params.id)
+    );
+    if (!user) 
+    {
+        return res.status(404).json({
+            message: 'User not found'
+        });
+    }
+    user.name = req.body.name;
+    user.age = req.body.age;
+    user.city = req.body.city;
+    res.json(user);
+});
+
+// 4. PATCH - Partial Update
+app.patch('/users/:id', (req, res) => {
+
+    const user = users.find(
+        u => u.id === Number(req.params.id)
+    );
+
+    if (!user) {
+        return res.status(404).json({
+            message: 'User not found'
+        });
+    }
+
+    Object.assign(user, req.body);
+
+    res.json(user);
+ 
+});
+
+// 5. DELETE - Delete User
+app.delete('/users/:id', (req, res) => {
+
+    const userId = Number(req.params.id);
+
+    const exists = users.some(
+        u => u.id === userId
+    );
+
+    if (!exists) {
+        return res.status(404).json({
+            message: 'User not found'
+        });
+    }
+
+    users = users.filter(
+        u => u.id !== userId
+    );
+
+    res.status(200).json({
+        message: 'User deleted successfully'
+    });
+
+});
+
+// Start Server
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+
+
+-->
+
+54 - MongoDB
+## MongoDB is a NoSQL database that stores data in JSON-like documents.
+## It stores data in a flexible format called BSON.
+
+
+55 - SQL vs NoSQL
+-- SQL databases store data in tables (rows and columns).(example - MySQL, PostgreSQL)
+-- NoSQL databases store data in flexible formats like documents, key-value pairs, etc.
+(example - MongoDB, Redis)
+
+
+56 - Database, Collection, Document
+## Database - A database is a container that stores collections.
+## Collection - A collection is a group of related documents.
+## Document - A document is a single record stored in BSON format.
+
+
+57 - CRUD Operations
+-- create , read , update , delete
+
+-- create - insert a new document into a collection.
+db.students.insertOne({
+  name: "Rahul",
+  age: 25
+});
+
+-- read - retrieve documents from a collection.
+db.students.find({ age: { $gt: 20 } });
+
+-- update - modify existing documents in a collection.
+db.students.updateOne(
+  { name: "Rahul" },
+  { $set: { age: 26 } }
+);
+
+-- delete - remove documents from a collection.
+db.students.deleteOne({ name: "Rahul" });
+
+58 - MongoDB Operators
+## Operators are special keywords used to perform operations on data.
+
+1 - Comparison Operators
+2 - Logical Operators
+3 - Update Operators
+4 - Array Operators
+
+
+SR.NO.    Operator      Meaning
+1         $eq           Equal
+2         $ne           Not equal
+3         $gt           Greater than
+4         $lt           Less than
+5         $gte          Greater than or equal
+6         $lte          Less than or equal
+7         $in           Matches values in an array
+8         $nin          Does not match values in an array
+
+## Logical Operators
+SR.NO.    Operator      Meaning
+1         $and          Logical AND
+2         $or           Logical OR
+3         $not          Logical NOT
+4         $nor          Logical NOR
+
+
+59 -Aggregation Pipeline
+## An aggregation pipeline is a sequence of stages used to process and transform data.
+
+SR.NO.    Stage         Meaning
+1         $match        Filters documents based on conditions
+2         $group        Groups documents by a specified field
+3         $sort         Sorts documents in ascending or descending order
+4         $project      Reshapes documents by including or excluding fields
+5         $limit        Limits the number of documents in the output
+6         $skip         Skips a specified number of documents in the output
+7         $unwind       Deconstructs an array field into multiple documents
+8         $lookup       Performs a left outer join with another collection
+
+
+60 - Populate
+## Populate is used to get related document data from another collection.
+
+61 - Indexing
+## An index helps the database find records faster.
+
+62 - Embedding vs Referencing
+## Embedding - Storing related data within the same document.
+## Referencing - Storing related data in separate documents and linking them using references.
+
+63 - Transactions
+## Transactions allow multiple database operations to execute as one logical unit.
+
+64 - Mongoose Schema
+## A Mongoose schema defines the structure of documents, including field names, data types, validation rules, and default values.
+
+65 - Mongoose Model
+## A model is created using a schema.
+## It provides methods to interact with the MongoDB collection.
+
+
+66 - Validation
+## Validation means checking whether the data is correct before saving it.
+
+67 - Middleware / Hooks
+## Middleware is a function that executes during different stages of a Mongoose operation.
+
+68 - Instance Methods
+## Instance methods are methods available on individual document objects.
+
+69 - Static Methods
+## Static methods are methods available directly on the model.
+
+70 - Virtuals
+## Virtuals are properties that are not stored in MongoDB but are calculated using existing document fields.
+
+71 - Aggregation
+## Aggregation is used to process documents and perform calculations.
+
+71 - Tables
+## A table stores data in rows and columns.
+
+72 - Primary Key
+## A primary key is a unique identifier for each record in a table.
+
+73 - Foreign Key
+## A foreign key is a field in one table that refers to the primary key in another table
+
+74 - Joins
+## Joins are used to retrieve data from multiple tables.
+
+75 - Subqueries
+## A subquery is a query written inside another query.
+
+76 - Group By
+## GROUP BY is used to group rows with the same values.
+
+77 - Having
+## HAVING is used to filter groups based on a condition.
+
+78 - Order By
+## ORDER BY is used to sort the result set in ascending or descending order.
+
+79 - ACID Properties
+## ACID stands for Atomicity, Consistency, Isolation, Durability. These properties ensure reliable database transactions.
+
+79.1 - Atomicity
+-- Atomicity means All operations happen successfully, or none happen.
+
+79.2 - Consistency
+--  Consistency means The database remains in a valid state before and after a transaction.
+
+79.3 - Isolation
+-- Isolation means Each transaction is independent and does not interfere with others.
+
+79.4 - Durability
+-- Durability means Once a transaction is committed, it will remain even in case of a system failure.
+
+
+
+
+
+
+   
+
+
+
+
+
+
+
 
 
 
